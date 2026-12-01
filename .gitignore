@@ -1,0 +1,10 @@
+.gradle/
+build/
+.idea/
+*.iml
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.env
