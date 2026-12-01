@@ -328,6 +328,22 @@
 
 - [P015. Task 1 작업과 문서 일괄 커밋](../prompts/used_prompts.md#p015-task-1-작업과-문서-일괄-커밋)
 
+## 15. main 반영 준비와 검증
+
+### 요청 및 목적
+
+- Git Workflow에 따라 `build/project-setup`의 변경과 테스트 결과를 확인한 뒤 `main`에 반영하도록 요청했다.
+
+### 수행 결과 및 산출물
+
+- `build/project-setup`의 작업 트리가 깨끗하고 Git 제외 파일이 추적되지 않음을 확인했다.
+- Corretto 17에서 `./gradlew test`가 성공했다. 테스트 소스는 아직 없어 `test NO-SOURCE`로 보고됐다.
+- `main`에 반영할 요청과 검증 결과를 작업 브랜치의 기록에 포함했다.
+
+### 관련 프롬프트
+
+- [P016. 프로젝트 초기 변경의 main 반영](../prompts/used_prompts.md#p016-프로젝트-초기-변경의-main-반영)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.

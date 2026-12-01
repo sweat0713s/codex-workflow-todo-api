@@ -396,3 +396,14 @@ Corretto 17에서 ./gradlew compileJava test를 실행해줘.
 Conventional Commits 형식의 한글 메시지로 커밋하고,
 커밋 해시, 포함 파일, 검증 결과를 보고해줘.
 ```
+
+## P016. 프로젝트 초기 변경의 main 반영
+
+- 관련 작업: [15. main 반영 준비와 검증](../docs/work-log.md#15-main-반영-준비와-검증)
+
+### 프롬프트 원문
+
+```text
+docs/git-workflow.md에 따라 현재 build/project-setup의 변경과
+테스트 결과를 확인하고 main에 반영해줘.
+```
