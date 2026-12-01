@@ -30,6 +30,7 @@ class UserSignupIntegrationTest {
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.datasource.url", () -> "jdbc:sqlite:" + TEST_DATABASE);
+        registry.add("JWT_SECRET", () -> TestJwtSecret.BASE64);
     }
 
     @Autowired

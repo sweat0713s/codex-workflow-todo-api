@@ -34,6 +34,7 @@ class SqliteJpaIntegrationTest {
     static void databaseProperties(DynamicPropertyRegistry registry) {
         assertThat(TEST_DATABASE).doesNotExist();
         registry.add("spring.datasource.url", () -> "jdbc:sqlite:" + TEST_DATABASE);
+        registry.add("JWT_SECRET", () -> TestJwtSecret.BASE64);
     }
 
     @Autowired
