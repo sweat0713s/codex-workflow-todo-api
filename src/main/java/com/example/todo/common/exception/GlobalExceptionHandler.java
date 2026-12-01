@@ -22,4 +22,10 @@ public class GlobalExceptionHandler {
     public ErrorResponse duplicateUsername(DuplicateUsernameException exception) {
         return new ErrorResponse(exception.getMessage());
     }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorResponse invalidCredentials(InvalidCredentialsException exception) {
+        return new ErrorResponse(exception.getMessage());
+    }
 }
