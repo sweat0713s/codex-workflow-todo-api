@@ -1,3 +1,12 @@
 spring:
   application:
     name: todo-project
+  datasource:
+    url: jdbc:sqlite:./data/todo.db
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      connection-init-sql: PRAGMA foreign_keys=ON
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update

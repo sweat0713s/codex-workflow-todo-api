@@ -344,7 +344,46 @@
 
 - [P016. 프로젝트 초기 변경의 main 반영](../prompts/used_prompts.md#p016-프로젝트-초기-변경의-main-반영)
 
+## 16. Task 2 SQLite와 JPA 모델 구성
+
+### 요청 및 목적
+
+- `main`에서 Task 2용 브랜치를 만들고 SQLite 연결, 사용자·TODO 모델 및 자동 테이블 생성을 구현하도록 요청했다.
+- 빈 SQLite DB에서 JPA 저장·조회와 ID·제약·외래 키를 검증하고 Task 3은 시작하지 않도록 했다.
+
+### 수행 결과 및 산출물
+
+- `feature/sqlite-jpa-model` 브랜치에서 `data/todo.db`, SQLite dialect, `ddl-auto: update`, 연결별 외래 키 활성화를 설정했다.
+- `users`와 `todos`의 JPA Entity·Repository, DB 디렉터리 생성 처리를 추가했다.
+- 임시 SQLite 파일로 테이블 자동 생성, JPA 저장·조회, 자동 ID, PK·NOT NULL·UNIQUE·FK 제약, 연결별 외래 키 활성화를 검증했다.
+- 처음에는 SQLite의 `ddl-auto: update`가 FK를 생성하지 않아 테스트가 실패했다. `user_id` 컬럼 정의에 FK 참조를 포함한 후 실제 생성 스키마와 FK 위반을 확인했다.
+- `./gradlew test`에서 통합 테스트 4개가 모두 통과했다.
+- Task 3, 커밋, 병합은 진행하지 않았다.
+
+### 관련 프롬프트
+
+- [P017. Task 2 구현과 검증](../prompts/used_prompts.md#p017-task-2-구현과-검증)
+
+## 17. Task 2 변경 커밋과 main 병합
+
+### 요청 및 목적
+
+- Git Workflow에 따라 `feature/sqlite-jpa-model`의 Task 2 변경을 검토·커밋하고 `main`에 병합하도록 요청했다.
+
+### 수행 결과 및 산출물
+
+- 코드·테스트·기록의 변경 범위를 확인하고 [implementation-plan.md](implementation-plan.md)의 Task 2 체크리스트를 완료로 표시했다.
+- SQLite DB 파일, 빌드 결과물, 로컬 환경 파일이 Git 제외 대상임을 확인했다.
+- 작업 브랜치에서 `./gradlew test`가 성공했고, Task 2 변경을 한글 Conventional Commits 메시지로 커밋했다.
+- `main`에 병합한 후 `./gradlew test`를 다시 실행했다.
+- Task 3은 시작하지 않았다.
+
+### 관련 프롬프트
+
+- [P018. Task 2 변경 커밋과 main 병합](../prompts/used_prompts.md#p018-task-2-변경-커밋과-main-병합)
+
 ## 이후 작업 기록 형식
+
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
 

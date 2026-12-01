@@ -407,3 +407,32 @@ Conventional Commits 형식의 한글 메시지로 커밋하고,
 docs/git-workflow.md에 따라 현재 build/project-setup의 변경과
 테스트 결과를 확인하고 main에 반영해줘.
 ```
+
+## P017. Task 2 구현과 검증
+
+- 관련 작업: [16. Task 2 SQLite와 JPA 모델 구성](../docs/work-log.md#16-task-2-sqlite와-jpa-모델-구성)
+
+### 프롬프트 원문
+
+```text
+main에서 Task 2용 작업 브랜치를 만들고
+docs/implementation-plan.md의 Task 2만 구현해줘.
+
+빈 SQLite DB에서 테이블 자동 생성, JPA 저장·조회,
+ID·제약 조건·외래 키 적용을 테스트해줘.
+완료 조건에 따라 ./gradlew test로 검증하고 결과를 보고해줘.
+
+Task 3은 시작하지 마.
+Git 관련 작업은 별도의 작업지시 할때까지 보류해.
+```
+
+## P018. Task 2 변경 커밋과 main 병합
+
+- 관련 작업: [17. Task 2 변경 커밋과 main 병합](../docs/work-log.md#17-task-2-변경-커밋과-main-병합)
+
+### 프롬프트 원문
+
+```text
+docs/git-workflow.md에 따라 feature/sqlite-jpa-model 브랜치의
+Task 2 변경 사항을 검토하고 커밋한 뒤 main에 병합하고 기록해줘
+```
