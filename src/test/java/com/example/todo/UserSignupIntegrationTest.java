@@ -47,6 +47,7 @@ class UserSignupIntegrationTest {
         users.deleteAll();
     }
 
+    // 가입 시 사용자명 공백을 제거하고 원래 비밀번호를 검증할 수 있는 해시로 저장하는지 확인한다.
     @Test
     void signsUpWithTrimmedUsernameAndHashedOriginalPassword() throws Exception {
         mvc.perform(post("/users/signup")
@@ -65,6 +66,7 @@ class UserSignupIntegrationTest {
         assertThat(passwordEncoder.matches("pass word", saved.getPasswordHash())).isFalse();
     }
 
+    // 공백 제거 후 같은 사용자명으로 다시 가입하면 409를 반환하는지 확인한다.
     @Test
     void rejectsDuplicateUsernameAfterTrimming() throws Exception {
         users.saveAndFlush(new User("alice", "stored-hash"));
@@ -78,6 +80,7 @@ class UserSignupIntegrationTest {
         assertThat(users.count()).isEqualTo(1);
     }
 
+    // 누락·공백·잘못된 타입 또는 JSON 형식의 가입 요청을 400으로 거부하는지 확인한다.
     @Test
     void rejectsMissingBlankAndMalformedInput() throws Exception {
         String[] invalidBodies = {

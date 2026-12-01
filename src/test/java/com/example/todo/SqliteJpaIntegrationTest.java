@@ -61,6 +61,7 @@ class SqliteJpaIntegrationTest {
         users.deleteAll();
     }
 
+    // DB 파일의 상위 디렉터리가 없을 때 애플리케이션이 생성하는지 확인한다.
     @Test
     void createsMissingDatabaseDirectory(@TempDir Path temporaryDirectory) {
         Path directory = temporaryDirectory.resolve("nested").resolve("data");
@@ -70,6 +71,7 @@ class SqliteJpaIntegrationTest {
         assertThat(directory).isDirectory();
     }
 
+    // 빈 SQLite DB에 테이블이 생성되고 JPA 저장·조회와 자동 ID가 동작하는지 확인한다.
     @Test
     void createsTablesAndPersistsEntitiesWithGeneratedIds() {
         assertThat(TEST_DATABASE).exists();
@@ -105,6 +107,7 @@ class SqliteJpaIntegrationTest {
                 .isEqualTo(savedUser.getId());
     }
 
+    // 사용자와 TODO 테이블의 필수값·중복·외래 키 제약이 실제 DB에서 적용되는지 확인한다.
     @Test
     void enforcesNotNullUniqueAndForeignKeyConstraints() {
         User user = users.saveAndFlush(new User("alice", "hash"));
@@ -123,6 +126,7 @@ class SqliteJpaIntegrationTest {
                 "todo", user.getId() + 1000)).isInstanceOf(DataAccessException.class);
     }
 
+    // 서로 다른 DB 연결에서도 외래 키 검사가 활성화되는지 확인한다.
     @Test
     void enablesForeignKeysOnEachConnection() throws Exception {
         try (Connection first = dataSource.getConnection(); Connection second = dataSource.getConnection()) {

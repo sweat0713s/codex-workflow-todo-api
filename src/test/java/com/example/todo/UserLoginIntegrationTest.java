@@ -51,6 +51,7 @@ class UserLoginIntegrationTest {
         users.deleteAll();
     }
 
+    // 가입 후 로그인으로 발급한 JWT의 서명 방식, 사용자 ID, 1시간 만료를 확인한다.
     @Test
     void signsUpThenLogsInWithTrimmedUsernameAndIssuesOneHourJwt() throws Exception {
         String signupResponse = mvc.perform(post("/users/signup")
@@ -80,6 +81,7 @@ class UserLoginIntegrationTest {
                 .isEqualTo(Duration.ofHours(1));
     }
 
+    // 존재하지 않는 사용자와 틀린 비밀번호를 같은 401 응답으로 처리하는지 확인한다.
     @Test
     void rejectsUnknownUsernameAndWrongPasswordWithoutRevealingWhichFailed() throws Exception {
         mvc.perform(post("/users/signup")
@@ -104,6 +106,7 @@ class UserLoginIntegrationTest {
                 .isEqualTo(objectMapper.readTree(unknownUsername).get("message"));
     }
 
+    // 누락·공백·잘못된 타입 또는 JSON 형식의 로그인 요청을 400으로 거부하는지 확인한다.
     @Test
     void rejectsInvalidLoginInput() throws Exception {
         String[] invalidBodies = {
