@@ -402,6 +402,25 @@
 
 - [P019. Task 3 단계별 구현·테스트와 main 반영](../prompts/used_prompts.md#p019-task-3-단계별-구현테스트와-main-반영)
 
+## 19. Task 4 로그인 구현·테스트와 main 반영
+
+### 요청 및 목적
+
+- [implementation-plan.md](implementation-plan.md)의 Task 4 로그인 API와 테스트를 구현하도록 요청했다.
+- 구현을 의미 있는 단계로 나누고 테스트와 계획 완료 표시를 각각 별도 커밋으로 남기도록 했다.
+
+### 수행 결과 및 산출물
+
+- 로그인 입력·오류 처리 기반, JWT 서명 키 검증·발급, 비밀번호 검증·HTTP 엔드포인트를 세 구현 커밋으로 분리했다.
+- 가입 후 로그인 성공과 `access_token` 발급, JWT의 사용자 ID·HS256·1시간 만료, 잘못된 자격 증명 401 및 잘못된 입력 400을 통합 테스트로 검증하고 별도 커밋으로 남겼다.
+- 기존 통합 테스트에도 테스트 전용 JWT 키를 설정하고 [implementation-plan.md](implementation-plan.md)의 Task 4 완료 표시를 별도 문서 커밋으로 남겼다.
+- Amazon Corretto 17에서 `./gradlew test --rerun-tasks`를 실행해 전체 테스트 10개가 통과했다.
+- 작업·프롬프트 기록을 병합 단계에 추가하고 `main`에 반영했다. Task 5는 시작하지 않았다.
+
+### 관련 프롬프트
+
+- [P020. Task 4 로그인 구현·테스트와 main 반영](../prompts/used_prompts.md#p020-task-4-로그인-구현테스트와-main-반영)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.

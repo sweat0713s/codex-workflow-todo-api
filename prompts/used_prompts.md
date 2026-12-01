@@ -458,3 +458,27 @@ HTTP 엔드포인트처럼 의미 있는 단계로 나눠 커밋해줘.
 
 테스트가 완료 되면 작업·프롬프트 기록을 남기고 커밋과 main에 병합해줘.
 ```
+
+## P020. Task 4 로그인 구현·테스트와 main 반영
+
+- 관련 작업: [19. Task 4 로그인 구현·테스트와 main 반영](../docs/work-log.md#19-task-4-로그인-구현테스트와-main-반영)
+
+### 프롬프트 원문
+
+```text
+main에서 Task 4용 작업 브랜치를 만들고,
+docs/implementation-plan.md의 Task 4만 구현해줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md의 확정 내용을 따라
+비밀번호 검증, JWT 발급, 로그인 실패 응답을 구현해줘.
+
+구현 코드는 의미 있는 단계별로 커밋하고,
+테스트 코드와 구현 계획의 완료 표시도 각각 별도 커밋으로 분리해줘.
+가입 후 로그인하면 access_token을 받는지,
+잘못된 자격 증명은 거부되는지 테스트해줘.
+
+./gradlew test로 검증하고 커밋별 변경 내용과 결과를 보고해줘.
+
+테스트가 완료 되면 작업·프롬프트 기록을 남기고 커밋과 main에 병합해줘.
+```
