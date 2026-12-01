@@ -1,6 +1,8 @@
 package com.example.todo.user;
 
 import com.example.todo.user.dto.SignupRequest;
+import com.example.todo.user.dto.LoginRequest;
+import com.example.todo.user.dto.LoginResponse;
 import com.example.todo.user.dto.UserResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -24,5 +26,10 @@ public class UserController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse signup(@Valid @RequestBody SignupRequest request) {
         return users.signup(request);
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return users.login(request);
     }
 }

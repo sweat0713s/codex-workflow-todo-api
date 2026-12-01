@@ -1,6 +1,10 @@
 package com.example.todo.user;
 
+import com.example.todo.auth.JwtTokenIssuer;
 import com.example.todo.common.exception.DuplicateUsernameException;
+import com.example.todo.common.exception.InvalidCredentialsException;
+import com.example.todo.user.dto.LoginRequest;
+import com.example.todo.user.dto.LoginResponse;
 import com.example.todo.user.dto.SignupRequest;
 import com.example.todo.user.dto.UserResponse;
 import java.sql.SQLException;
@@ -14,10 +18,25 @@ public class UserService {
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
+    private final JwtTokenIssuer tokenIssuer;
 
-    public UserService(UserRepository users, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository users, PasswordEncoder passwordEncoder, JwtTokenIssuer tokenIssuer) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
+        this.tokenIssuer = tokenIssuer;
+    }
+
+    @Transactional(readOnly = true)
+    public LoginResponse login(LoginRequest request) {
+        String username = request.username().trim();
+        if (username.isEmpty()) {
+            throw new IllegalArgumentException("사용자명을 입력해 주세요.");
+        }
+        User user = users.findByUsername(username).orElseThrow(InvalidCredentialsException::new);
+        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new InvalidCredentialsException();
+        }
+        return new LoginResponse(tokenIssuer.issue(user.getId()));
     }
 
     @Transactional
