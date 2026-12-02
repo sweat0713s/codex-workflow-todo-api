@@ -721,3 +721,21 @@ GET /users/me를 호출해 가입한 사용자의 id와 username이
 ./gradlew test를 실행하고 결과와 변경 파일을 보고해줘.
 커밋하지 말고 멈춰줘.
 ```
+
+## P032. Task 6 완료·main 병합 요청
+
+- 관련 작업: [31. Task 6 완료와 main 병합](../docs/work-log.md#31-task-6-완료와-main-병합)
+
+### 프롬프트 원문
+
+```text
+검토를 마친 Task 6의 UserMeIntegrationTest와
+미커밋된 문서 변경을 docs/git-workflow.md에 따라 커밋해줘.
+
+그다음 docs/implementation-plan.md의 Task 6 완료 조건을
+구현과 테스트 결과에 대조해줘.
+조건이 충족되면 Task 6의 완료 표시를 갱신해고 커밋해줘
+
+그다음 feature/user-me를 main에 병합하고,
+main에서 다시 ./gradlew test를 실행해줘.
+```

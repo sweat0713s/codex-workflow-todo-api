@@ -635,6 +635,24 @@
 
 - [P031. Task 6 잘못된 토큰의 내 정보 조회 테스트 요청](../prompts/used_prompts.md#p031-task-6-잘못된-토큰의-내-정보-조회-테스트-요청)
 
+## 31. Task 6 완료와 main 병합
+
+### 요청 및 목적
+
+- 검토한 Task 6 통합 테스트와 미커밋 문서를 커밋하고, 완료 조건을 대조해 구현 계획에 반영하도록 요청했다.
+- `feature/user-me`를 `main`에 병합하고 `main`에서 테스트한 뒤 작업·프롬프트 기록을 `main`에 남기도록 요청했다.
+
+### 수행 결과 및 산출물
+
+- `UserMeIntegrationTest`와 기존 기록을 `c713ca1`로 커밋했다. 회원가입 → 로그인 → `/users/me` 조회, 토큰 누락·오류의 401을 포함한 전체 28개 테스트가 통과했다.
+- [implementation-plan.md](implementation-plan.md)의 Task 6 완료 조건을 확인하고 해당 체크리스트를 `88b44b4`로 커밋했다.
+- 브랜치에서 `./gradlew test --rerun-tasks`가 성공한 뒤 `feature/user-me`를 `main`에 fast-forward 병합했다. `main`에서 다시 `./gradlew test`가 성공했다.
+- 이 기록은 병합 후 `main`에서 작성했다.
+
+### 관련 프롬프트
+
+- [P032. Task 6 완료·main 병합 요청](../prompts/used_prompts.md#p032-task-6-완료main-병합-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
