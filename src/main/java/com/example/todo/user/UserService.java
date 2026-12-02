@@ -27,6 +27,12 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
+    public UserResponse me(Long authenticatedUserId) {
+        User user = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
+        return new UserResponse(user.getId(), user.getUsername());
+    }
+
+    @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest request) {
         String username = request.username().trim();
         if (username.isEmpty()) {

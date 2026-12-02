@@ -638,3 +638,23 @@ Task 6: 내 정보 조회 구현과 테스트의 단계별 작업 계획을 제�
 /users/me 조회를 검증하는 흐름을 포함해줘.
 이번에는 계획만 제안하고 구현은 시작하지 마.
 ```
+
+## P028. Task 6 사용자 조회 로직 구현 요청
+
+- 관련 작업: [27. Task 6 사용자 조회 로직 구현](../docs/work-log.md#27-task-6-사용자-조회-로직-구현)
+
+### 프롬프트 원문
+
+```text
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md와 work-log.md의
+Task 6 단계별 작업 계획을 기준으로
+1단계인 사용자 조회 로직을 구현해줘.
+
+인증된 사용자 ID로 사용자를 조회하고,
+기존 UserResponse의 id와 username만 반환해줘.
+요청에서 사용자 ID를 입력받지 마.
+
+변경 파일과 컴파일 결과를 보고하고
+커밋하지 말고 멈춰줘.
+```
