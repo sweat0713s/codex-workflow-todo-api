@@ -482,3 +482,33 @@ docs/technical-design.md의 확정 내용을 따라
 
 테스트가 완료 되면 작업·프롬프트 기록을 남기고 커밋과 main에 병합해줘.
 ```
+
+## P021. Task 5 단계별 작업 계획 요청
+
+- 관련 작업: [20. Task 5 Bearer 인증 작업 계획 검토](../docs/work-log.md#20-task-5-bearer-인증-작업-계획-검토)
+
+### 프롬프트 원문
+
+```text
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 읽고
+Task 5: Bearer 인증 구현과 401 테스트의 단계별 작업 계획을 제안해줘.
+
+각 단계마다 다음을 구분해서 설명해줘.
+
+- 무엇을 구현하거나 검증하는지
+- 왜 이 순서와 방식이 필요한지
+- 예상 변경 파일
+- 개발자가 확인할 내용
+- 단계의 완료 조건
+- 적절한 커밋 단위
+
+JWT 검증, Bearer 요청 인증, 인증 실패 응답,
+유효한 토큰과 누락·잘못된·만료된 토큰 테스트를 포함해줘.
+아직 구현하지 않은 /users/me 없이 인증 사용자 정보 전달을
+어떻게 검증할지도 설명해줘.
+
+확정된 설계와 새로 제안하는 구현 방법은 구분해줘.
+
+이번에는 계획과 이유만 설명해줘.
+```
