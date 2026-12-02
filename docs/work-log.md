@@ -540,6 +540,34 @@
 
 - [P026. Task 5 인증 실패 응답 커밋과 완료 확인 요청](../prompts/used_prompts.md#p026-task-5-인증-실패-응답-커밋과-완료-확인-요청)
 
+## 26. Task 5 main 반영과 Task 6 단계별 계획
+
+### 요청 및 목적
+
+- Task 5의 미커밋 문서를 커밋하고 변경·테스트를 확인한 뒤 `main`에 병합하도록 요청했다.
+- `main`에서 Task 6용 작업 브랜치를 만들고 내 정보 조회 구현·테스트 계획만 제안하도록 요청했다.
+
+### 수행 결과 및 산출물
+
+- Task 5 완료 표시와 작업·프롬프트 기록을 `949c7b8`로 커밋했다. 브랜치와 병합 후 `main`에서 각각 `./gradlew test`가 성공했다.
+- `feature/bearer-auth`를 `main`에 fast-forward 병합하고, 깨끗한 `main`에서 `feature/user-me` 브랜치를 만들었다.
+- Task 6 구현 코드는 작성하지 않았다.
+
+### Task 6 단계별 작업 계획
+
+| 단계 | 구현·검증할 내용과 이유 | 예상 변경 파일 | 개발자 확인·완료 조건 | 커밋 단위 |
+| --- | --- | --- | --- | --- |
+| 1. 사용자 조회 | 인증 정보의 사용자 ID로 사용자를 조회하고 기존 `UserResponse`의 `id`, `username`만 반환한다. 데이터 조회를 HTTP 처리와 분리한다. | `UserService.java` | 요청 본문이나 클라이언트가 지정한 ID를 사용하지 않는지 확인하고 컴파일한다. | 조회 로직 |
+| 2. 엔드포인트 | `GET /users/me`를 기존 사용자 Controller에 연결하고 현재 Bearer 인증 설정을 사용한다. | `UserController.java` | 인증된 ID가 조회 로직에 전달되고 응답 형식이 설계와 일치하는지 확인한다. | HTTP 엔드포인트 |
+| 3. 통합 테스트 | 회원가입 → 로그인 → 발급된 `access_token`으로 `/users/me`를 조회한다. 토큰이 없는 요청의 기존 401 처리도 확인한다. | `UserMeIntegrationTest.java` 등 | 200 응답의 `id`·`username`이 가입 사용자와 일치하고 비밀번호가 노출되지 않으며 `./gradlew test`가 통과한다. | 테스트 |
+| 4. 완료 확인 | 테스트 결과를 Task 6 완료 조건과 대조한다. | `implementation-plan.md` | 앞선 검증이 모두 성공했을 때만 Task 6 완료 표시를 한다. | 문서 |
+
+기존 `UserResponse`와 Bearer 인증 구성을 재사용한다. 이 계획은 제안이며 구현과 완료 표시는 아직 진행하지 않았다.
+
+### 관련 프롬프트
+
+- [P027. Task 5 병합과 Task 6 계획 요청](../prompts/used_prompts.md#p027-task-5-병합과-task-6-계획-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.

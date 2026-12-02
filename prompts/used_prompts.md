@@ -609,3 +609,32 @@ Task 5의 완료 표시만 갱신해줘.
 계획 문서의 변경 내용과 검증 결과를 보고하고,
 계획 문서 변경은 커밋하지 말고 멈춰줘.
 ```
+
+## P027. Task 5 병합과 Task 6 계획 요청
+
+- 관련 작업: [26. Task 5 main 반영과 Task 6 단계별 계획](../docs/work-log.md#26-task-5-main-반영과-task-6-단계별-계획)
+
+### 프롬프트 원문
+
+```text
+docs/git-workflow.md에 따라 feature/bearer-auth 브랜치의
+미커밋된 문서 변경을 커밋으로 남기고 Task 5 변경과 테스트 결과를 최종 확인해줘.
+
+./gradlew test가 통과하면 feature/bearer-auth를 main에 병합하고,
+main에서 다시 ./gradlew test를 실행해줘.
+커밋·병합 결과를 보고해줘.
+
+그리고 나서 main의 Git 상태를 확인하고 Task 6용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 읽고
+Task 6: 내 정보 조회 구현과 테스트의 단계별 작업 계획을 제안해줘.
+
+각 단계마다 구현·검증할 내용, 필요한 이유,
+예상 변경 파일, 개발자가 확인할 내용, 완료 조건,
+적절한 커밋 단위를 구분해줘.
+
+회원가입 → 로그인 → 발급된 access_token으로
+/users/me 조회를 검증하는 흐름을 포함해줘.
+이번에는 계획만 제안하고 구현은 시작하지 마.
+```
