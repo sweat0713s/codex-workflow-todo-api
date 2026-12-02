@@ -739,3 +739,45 @@ GET /users/me를 호출해 가입한 사용자의 id와 username이
 그다음 feature/user-me를 main에 병합하고,
 main에서 다시 ./gradlew test를 실행해줘.
 ```
+
+## P033. Task 7 TODO 생성 계획 요청
+
+- 관련 작업: [32. Task 7 TODO 생성 단계별 계획](../docs/work-log.md#32-task-7-todo-생성-단계별-계획)
+
+### 프롬프트 원문
+
+```text
+main의 Git 상태를 확인하고 Task 7용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 읽고
+Task 7: TODO 생성 구현과 테스트의 단계별 작업 계획을 제안해줘.
+
+각 단계마다 구현·검증할 내용, 필요한 이유,
+예상 변경 파일, 개발자가 확인할 내용, 완료 조건,
+적절한 커밋 단위를 구분해줘.
+
+인증된 사용자가 TODO를 생성할 때 본인이 소유자가 되는지,
+제목 입력 오류와 토큰 없는 요청을 어떻게 검증할지도 포함해줘.
+이번에는 계획만 제안하고 구현은 시작하지 마.
+```
+
+## P034. Task 7 TODO 생성 계획 3단계 제안 요청
+
+- 관련 작업: [33. Task 7 TODO 생성 계획 3단계로 재구성](../docs/work-log.md#33-task-7-todo-생성-계획-3단계로-재구성)
+
+### 프롬프트 원문
+
+```text
+Task 7: TODO 생성 작업 계획을 다음 3단계로 다시 제안해줘.
+
+1단계: 요청·응답 DTO, 저장 로직, POST /todos 컨트롤러 구현
+2단계: TODO 생성 통합 테스트와 ./gradlew test 검증
+3단계: 완료 조건 확인 및 구현 계획의 Task 7 완료 표시
+
+각 단계별로 구현·검증 내용, 필요한 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건, 적절한 커밋 단위를 설명해줘.
+
+확정된 요구사항과 설계는 유지해줘.
+이번에는 계획만 제안하고 구현·커밋은 하지 마.
+```
