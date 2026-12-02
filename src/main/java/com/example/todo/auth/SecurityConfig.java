@@ -1,5 +1,6 @@
 package com.example.todo.auth;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -22,16 +23,20 @@ public class SecurityConfig {
 
     @Bean
     @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
-    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtTokenVerifier tokenVerifier) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtTokenVerifier tokenVerifier,
+            ObjectMapper objectMapper) throws Exception {
+        var authenticationEntryPoint = new JwtAuthenticationEntryPoint(objectMapper);
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
+                .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(authenticationEntryPoint))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.POST, "/users/signup", "/users/login").permitAll()
                         .anyRequest().authenticated())
-                .addFilterBefore(new BearerAuthenticationFilter(tokenVerifier), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new BearerAuthenticationFilter(tokenVerifier, authenticationEntryPoint),
+                        UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 }

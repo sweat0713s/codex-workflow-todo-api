@@ -7,15 +7,19 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 public class BearerAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtTokenVerifier tokenVerifier;
+    private final AuthenticationEntryPoint authenticationEntryPoint;
 
-    public BearerAuthenticationFilter(JwtTokenVerifier tokenVerifier) {
+    public BearerAuthenticationFilter(JwtTokenVerifier tokenVerifier, AuthenticationEntryPoint authenticationEntryPoint) {
         this.tokenVerifier = tokenVerifier;
+        this.authenticationEntryPoint = authenticationEntryPoint;
     }
 
     @Override
@@ -31,9 +35,19 @@ public class BearerAuthenticationFilter extends OncePerRequestFilter {
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 } catch (InvalidTokenException exception) {
                     SecurityContextHolder.clearContext();
+                    authenticationEntryPoint.commence(request, response,
+                            new InsufficientAuthenticationException("Invalid bearer token", exception));
+                    return;
                 }
             }
         }
         chain.doFilter(request, response);
+    }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return "POST".equals(request.getMethod())
+                && ("/users/signup".equals(request.getServletPath())
+                || "/users/login".equals(request.getServletPath()));
     }
 }
