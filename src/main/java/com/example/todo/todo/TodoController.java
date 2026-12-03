@@ -1,0 +1,29 @@
+package com.example.todo.todo;
+
+import com.example.todo.todo.dto.TodoCreateRequest;
+import com.example.todo.todo.dto.TodoResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/todos")
+public class TodoController {
+
+    private final TodoService todos;
+
+    public TodoController(TodoService todos) {
+        this.todos = todos;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public TodoResponse create(@Valid @RequestBody TodoCreateRequest request, Authentication authentication) {
+        return todos.create((Long) authentication.getPrincipal(), request);
+    }
+}

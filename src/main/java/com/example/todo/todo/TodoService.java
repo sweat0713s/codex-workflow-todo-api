@@ -1,0 +1,28 @@
+package com.example.todo.todo;
+
+import com.example.todo.common.exception.InvalidCredentialsException;
+import com.example.todo.todo.dto.TodoCreateRequest;
+import com.example.todo.todo.dto.TodoResponse;
+import com.example.todo.user.User;
+import com.example.todo.user.UserRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class TodoService {
+
+    private final TodoRepository todos;
+    private final UserRepository users;
+
+    public TodoService(TodoRepository todos, UserRepository users) {
+        this.todos = todos;
+        this.users = users;
+    }
+
+    @Transactional
+    public TodoResponse create(Long authenticatedUserId, TodoCreateRequest request) {
+        User owner = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
+        Todo saved = todos.save(new Todo(request.title(), owner));
+        return new TodoResponse(saved.getId(), saved.getTitle());
+    }
+}
