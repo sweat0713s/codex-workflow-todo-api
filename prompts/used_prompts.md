@@ -825,3 +825,20 @@ docs/implementation-plan.md의 Task 7 완료 조건을
 변경 파일과 검증 결과를 보고하고,
 구현 계획 문서 변경은 커밋하지 말고 멈춰줘.
 ```
+
+## P037. Task 7 완료 표시 커밋과 main 병합 요청
+
+- 관련 작업: [36. Task 7 완료 표시 확인과 main 반영](../docs/work-log.md#36-task-7-완료-표시-확인과-main-반영)
+
+### 프롬프트 원문
+
+```text
+docs/git-workflow.md에 따라 현재 feature/todo-create 브랜치의
+미커밋된 Task 7 완료 표시 변경을 검토하고 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인해줘.
+
+Task 7 변경 전체를 최종 확인하고 ./gradlew test가 통과하면
+feature/todo-create를 main에 병합해줘.
+병합 후 main에서 ./gradlew test를 다시 실행하고
+커밋·병합 결과를 보고해줘.
+```
