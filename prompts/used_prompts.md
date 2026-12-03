@@ -842,3 +842,25 @@ feature/todo-create를 main에 병합해줘.
 병합 후 main에서 ./gradlew test를 다시 실행하고
 커밋·병합 결과를 보고해줘.
 ```
+
+## P038. Task 8 TODO 목록 조회 계획 요청
+
+- 관련 작업: [37. Task 8 TODO 목록 조회 3단계 계획](../docs/work-log.md#37-task-8-todo-목록-조회-3단계-계획)
+
+### 프롬프트 원문
+
+```text
+main의 Git 상태를 확인하고 Task 8용 작업 브랜치를 만들어줘.
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 8: TODO 목록 조회 구현과 소유권 테스트의
+3단계 작업 계획을 제안해줘.
+1단계: 인증된 사용자의 TODO 목록 조회 API 구현
+2단계: 두 사용자의 TODO를 이용한 목록·소유권 통합 테스트
+3단계: 완료 조건 확인 및 구현 계획의 Task 8 완료 표시
+각 단계별로 구현·검증 내용, 필요한 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건, 커밋 단위를 설명해줘.
+본인 TODO만 반환하고 TODO가 없으면 빈 배열을 반환하는
+검증도 포함해줘.
+이번에는 계획만 제안하고 구현·커밋은 하지 마.
+```
