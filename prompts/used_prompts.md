@@ -938,3 +938,28 @@ docs/git-workflow.md에 따라 통합 테스트와
 완료 표시 변경 내용과 검증 결과를 보고하고,
 구현 계획 문서는 커밋하지 말고 멈춰줘.
 ```
+
+## P042. Task 9 TODO 단건 조회 계획 요청
+
+- 관련 작업: [41. Task 9 TODO 단건 조회 3단계 계획](../docs/work-log.md#41-task-9-todo-단건-조회-3단계-계획)
+
+### 프롬프트 원문
+
+```text
+main의 Git 상태를 확인하고 Task 9용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 9: TODO 단건 조회 구현과 404·소유권 테스트의
+3단계 작업 계획을 제안해줘.
+
+1단계: 본인 소유 TODO 단건 조회 API 구현
+2단계: 정상 조회·존재하지 않는 ID·타인 소유 ID 통합 테스트
+3단계: 완료 조건 확인 및 구현 계획의 Task 9 완료 표시
+
+각 단계별로 구현·검증 내용, 필요한 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건, 커밋 단위를 설명해줘.
+토큰 없는 요청의 401도 검증 계획에 포함해줘.
+
+이번에는 계획만 제안하고 구현·커밋은 하지 마.
+```
