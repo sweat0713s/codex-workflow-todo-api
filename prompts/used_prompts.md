@@ -1481,3 +1481,34 @@ main에서 docs/implementation-plan.md의 문서 상태 표시를
 다른 내용은 변경하지 말고, 수정 전후 차이와
 최종 Git 상태를 보고해줘.
 ```
+
+## P065. 테스트 코드 패키지 정리 요청
+
+- 관련 작업: [64. 테스트 코드 패키지 정리](../docs/work-log.md#64-테스트-코드-패키지-정리)
+
+### 프롬프트 원문
+
+```text
+현재 테스트 코드를 기능별 패키지로 정리해줘.
+
+- 인증 테스트: com.example.todo.auth
+- 사용자 API 테스트: com.example.todo.user
+- TODO API 테스트: com.example.todo.todo
+
+테스트 동작은 변경하지 마.
+```
+
+## P066. 테스트 패키지 정리 커밋과 main 병합 요청
+
+- 관련 작업: [65. 테스트 패키지 정리 변경 검토와 병합](../docs/work-log.md#65-테스트-패키지-정리-변경-검토와-병합)
+
+### 프롬프트 원문
+
+```text
+docs/git-workflow.md에 따라 refactor/test-packages 브랜치의
+작업내역의 문제가 없다면 커밋해줘.
+
+그다음 main에 병합하고 main에서 ./gradlew test를 다시 실행해줘.
+
+커밋·병합 결과와 최종 Git 상태를 보고해줘.
+```

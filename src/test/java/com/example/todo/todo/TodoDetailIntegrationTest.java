@@ -1,4 +1,4 @@
-package com.example.todo;
+package com.example.todo.todo;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.example.todo.TestJwtSecret;
 import com.example.todo.todo.TodoRepository;
 import com.example.todo.user.UserRepository;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -25,7 +26,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class TodoListIntegrationTest {
+class TodoDetailIntegrationTest {
 
     private static final Path TEST_DATABASE = createTestDatabasePath();
 
@@ -53,46 +54,61 @@ class TodoListIntegrationTest {
         users.deleteAll();
     }
 
-    // 두 사용자의 TODO가 섞이지 않고 각 목록이 ID 오름차순의 id·title 객체로 반환되는지 확인한다.
+    // 본인 TODO 조회에는 id와 title만 포함한 200 응답을 반환한다.
     @Test
-    void listsOnlyOwnTodosInIdOrder() throws Exception {
-        String aliceToken = signupAndLogin("alice");
-        String bobToken = signupAndLogin("bob");
-        long aliceFirst = createTodo(aliceToken, "첫 번째");
-        long bobTodo = createTodo(bobToken, "다른 사용자");
-        long aliceSecond = createTodo(aliceToken, "두 번째");
+    void readsOwnTodo() throws Exception {
+        String token = signupAndLogin("alice");
+        long todoId = createTodo(token, "내 할 일");
 
-        JsonNode aliceList = listTodos(aliceToken);
-        assertThat(aliceList.isArray()).isTrue();
-        assertThat(aliceList.size()).isEqualTo(2);
-        assertTodo(aliceList.get(0), aliceFirst, "첫 번째");
-        assertTodo(aliceList.get(1), aliceSecond, "두 번째");
-        assertThat(aliceList.get(0).get("id").asLong()).isLessThan(aliceList.get(1).get("id").asLong());
+        String response = mvc.perform(get("/todos/{id}", todoId)
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(todoId))
+                .andExpect(jsonPath("$.title").value("내 할 일"))
+                .andReturn().getResponse().getContentAsString();
 
-        JsonNode bobList = listTodos(bobToken);
-        assertThat(bobList.isArray()).isTrue();
-        assertThat(bobList.size()).isEqualTo(1);
-        assertTodo(bobList.get(0), bobTodo, "다른 사용자");
+        assertThat(objectMapper.readTree(response).size()).isEqualTo(2);
     }
 
-    // TODO가 없는 사용자는 다른 사용자에게 TODO가 있어도 빈 배열을 받는다.
+    // 없는 ID와 타인 TODO ID는 같은 message JSON 404로 처리한다.
     @Test
-    void returnsEmptyArrayWhenUserHasNoTodos() throws Exception {
+    void hidesOtherUsersTodoLikeMissingTodo() throws Exception {
         String aliceToken = signupAndLogin("alice");
         String bobToken = signupAndLogin("bob");
-        createTodo(aliceToken, "앨리스의 할 일");
+        long bobTodoId = createTodo(bobToken, "밥의 할 일");
 
-        JsonNode bobList = listTodos(bobToken);
-        assertThat(bobList.isArray()).isTrue();
-        assertThat(bobList.size()).isZero();
+        String missingResponse = mvc.perform(get("/todos/{id}", bobTodoId + 1000)
+                        .header("Authorization", "Bearer " + aliceToken))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").isString())
+                .andReturn().getResponse().getContentAsString();
+
+        String otherUsersResponse = mvc.perform(get("/todos/{id}", bobTodoId)
+                        .header("Authorization", "Bearer " + aliceToken))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").isString())
+                .andReturn().getResponse().getContentAsString();
+
+        assertThat(objectMapper.readTree(otherUsersResponse))
+                .isEqualTo(objectMapper.readTree(missingResponse));
     }
 
-    // 토큰 없이 목록을 조회하면 message가 있는 JSON 401을 반환한다.
+    // 토큰이 없으면 TODO 존재 여부를 확인하기 전에 401을 반환한다.
     @Test
-    void rejectsListWithoutToken() throws Exception {
-        mvc.perform(get("/todos"))
+    void rejectsRequestWithoutToken() throws Exception {
+        mvc.perform(get("/todos/{id}", 1))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.message").isString());
+    }
+
+    // 숫자가 아닌 TODO ID는 입력 오류 400으로 처리한다.
+    @Test
+    void rejectsMalformedTodoId() throws Exception {
+        String token = signupAndLogin("alice");
+
+        mvc.perform(get("/todos/not-a-number")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isBadRequest());
     }
 
     private String signupAndLogin(String username) throws Exception {
@@ -119,26 +135,12 @@ class TodoListIntegrationTest {
         return objectMapper.readTree(response).get("id").asLong();
     }
 
-    private JsonNode listTodos(String token) throws Exception {
-        String response = mvc.perform(get("/todos")
-                        .header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk())
-                .andReturn().getResponse().getContentAsString();
-        return objectMapper.readTree(response);
-    }
-
-    private void assertTodo(JsonNode todo, long id, String title) {
-        assertThat(todo.size()).isEqualTo(2);
-        assertThat(todo.get("id").asLong()).isEqualTo(id);
-        assertThat(todo.get("title").asText()).isEqualTo(title);
-    }
-
     private record TodoTitle(String title) {
     }
 
     private static Path createTestDatabasePath() {
         try {
-            Path directory = Files.createTempDirectory("todo-list-test-");
+            Path directory = Files.createTempDirectory("todo-detail-test-");
             Path database = directory.resolve("todo.db");
             directory.toFile().deleteOnExit();
             database.toFile().deleteOnExit();

@@ -1,10 +1,11 @@
-package com.example.todo;
+package com.example.todo.user;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.example.todo.TestJwtSecret;
 import com.example.todo.user.User;
 import com.example.todo.user.UserRepository;
 import java.io.IOException;

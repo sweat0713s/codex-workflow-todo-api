@@ -1,4 +1,4 @@
-package com.example.todo;
+package com.example.todo.auth;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.example.todo.TestJwtSecret;
 import com.example.todo.auth.JwtTokenIssuer;
 import com.example.todo.user.User;
 import com.example.todo.user.UserRepository;

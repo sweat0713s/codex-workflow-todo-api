@@ -1,4 +1,4 @@
-package com.example.todo;
+package com.example.todo.todo;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.example.todo.TestJwtSecret;
 import com.example.todo.todo.TodoRepository;
 import com.example.todo.user.UserRepository;
 import com.fasterxml.jackson.databind.JsonNode;
