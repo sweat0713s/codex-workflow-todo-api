@@ -1088,3 +1088,20 @@ DB에서도 제목이 변경되며 ID와 소유자는 유지되는지 확인해�
 ./gradlew test를 실행하고 변경 파일과 결과를 보고해줘.
 새 통합 테스트는 커밋하지 말고 멈춰줘.
 ```
+
+## P048. Task 10 완료 표시 커밋과 main 병합 요청
+
+- 관련 작업: [47. Task 10 완료 표시 커밋과 main 병합](../docs/work-log.md#47-task-10-완료-표시-커밋과-main-병합)
+
+### 프롬프트 원문
+
+```text
+docs/git-workflow.md에 따라 feature/todo-update 브랜치의
+미커밋된 Task 10 완료 표시를 검토하고 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인해줘.
+
+Task 10 변경 전체를 최종 확인하고
+./gradlew test가 통과하면 feature/todo-update를 main에 병합해줘.
+병합 후 main에서 ./gradlew test를 다시 실행하고
+커밋·병합 결과를 보고해줘.
+```
