@@ -1,6 +1,17 @@
 # JWT TODO API
 
-Spring Boot로 만든 사용자별 TODO API입니다. 로그인으로 받은 JWT를 사용해 본인의 TODO만 조회·변경할 수 있습니다.
+Spring Boot와 SQLite로 구현한 사용자별 TODO API입니다. JWT 인증을 사용하며, 사용자는 본인의 TODO만 생성·조회·수정·삭제할 수 있습니다.
+
+## 프로젝트에서 중점적으로 다룬 것
+
+이 프로젝트는 API 구현과 함께 AI(Codex)를 개발 과정에 활용하고, 그 결과를 사람이 어떻게 검토·검증할지에 중점을 두었습니다.
+
+- 요구사항과 구현에 필요한 결정을 문서로 구분했습니다.
+- 기능을 작은 단계로 나누고 구현과 테스트를 검토한 뒤 커밋했습니다.
+- 실제 SQLite를 사용하는 통합 테스트로 인증, 소유권, 데이터 저장을 검증했습니다.
+- `./gradlew clean test`로 46개 테스트를 확인했습니다.
+
+자세한 과정은 [구현 계획](docs/implementation-plan.md), [작업 기록](docs/work-log.md), [사용한 프롬프트](prompts/used_prompts.md)에서 볼 수 있습니다.
 
 ## 기술 스택
 
