@@ -856,6 +856,24 @@
 
 - [P042. Task 9 TODO 단건 조회 계획 요청](../prompts/used_prompts.md#p042-task-9-todo-단건-조회-계획-요청)
 
+## 42. Task 9 TODO 단건 조회 API 구현
+
+### 요청 및 목적
+
+- Task 9 계획의 1단계로 TODO ID와 인증 사용자 ID를 함께 조건으로 조회하는 `GET /todos/{id}`를 구현하도록 요청했다.
+- 본인 TODO는 200과 `id`·`title`, 없거나 타인 소유인 TODO는 같은 404 `message` JSON으로 처리하고 구현은 커밋하지 않도록 했다.
+
+### 수행 결과 및 산출물
+
+- `TodoRepository`에 TODO ID와 사용자 ID를 함께 조건으로 하는 조회 메서드를 추가했다. `TodoService`는 읽기 전용 트랜잭션에서 결과를 `TodoResponse`로 변환한다.
+- `TodoController`가 경로의 TODO ID와 인증 정보의 사용자 ID를 서비스에 전달한다. 요청에서 사용자 ID를 받지 않는다.
+- 결과가 없으면 `TodoNotFoundException`을 발생시키고 공통 예외 처리에서 같은 `message` JSON과 404를 반환하도록 했다.
+- `./gradlew compileJava`가 통과했다. 통합 테스트와 구현 계획은 수정하지 않았고 구현·기록은 미커밋 상태로 두었다.
+
+### 관련 프롬프트
+
+- [P043. Task 9 TODO 단건 조회 API 구현 요청](../prompts/used_prompts.md#p043-task-9-todo-단건-조회-api-구현-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.

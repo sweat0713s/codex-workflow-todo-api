@@ -28,4 +28,10 @@ public class GlobalExceptionHandler {
     public ErrorResponse invalidCredentials(InvalidCredentialsException exception) {
         return new ErrorResponse(exception.getMessage());
     }
+
+    @ExceptionHandler(TodoNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse todoNotFound(TodoNotFoundException exception) {
+        return new ErrorResponse(exception.getMessage());
+    }
 }

@@ -963,3 +963,26 @@ Task 9: TODO 단건 조회 구현과 404·소유권 테스트의
 
 이번에는 계획만 제안하고 구현·커밋은 하지 마.
 ```
+
+## P043. Task 9 TODO 단건 조회 API 구현 요청
+
+- 관련 작업: [42. Task 9 TODO 단건 조회 API 구현](../docs/work-log.md#42-task-9-todo-단건-조회-api-구현)
+
+### 프롬프트 원문
+
+```text
+feature/todo-detail 브랜치에서
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md와 work-log.md의 Task 9 계획을 기준으로
+1단계인 TODO 단건 조회 API만 구현해줘.
+
+GET /todos/{id}에서 TODO ID와 인증된 사용자 ID를 함께 조건으로 조회해줘.
+본인 TODO는 200과 id·title을 반환하고,
+존재하지 않거나 타인 소유인 TODO는 동일한 형식의
+message JSON과 404를 반환해줘.
+요청에서 사용자 ID를 받지 마.
+
+이번 단계에서는 통합 테스트와 구현 계획의 완료 표시는 수정하지 마.
+./gradlew compileJava로 검증하고 변경 파일과 결과를 보고해줘.
+구현은 커밋하지 말고 멈춰줘.
+```

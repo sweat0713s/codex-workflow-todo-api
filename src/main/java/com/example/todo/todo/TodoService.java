@@ -1,6 +1,7 @@
 package com.example.todo.todo;
 
 import com.example.todo.common.exception.InvalidCredentialsException;
+import com.example.todo.common.exception.TodoNotFoundException;
 import com.example.todo.todo.dto.TodoCreateRequest;
 import com.example.todo.todo.dto.TodoResponse;
 import com.example.todo.user.User;
@@ -32,5 +33,12 @@ public class TodoService {
         return todos.findByUser_IdOrderByIdAsc(authenticatedUserId).stream()
                 .map(todo -> new TodoResponse(todo.getId(), todo.getTitle()))
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public TodoResponse get(Long authenticatedUserId, Long todoId) {
+        Todo todo = todos.findByIdAndUser_Id(todoId, authenticatedUserId)
+                .orElseThrow(TodoNotFoundException::new);
+        return new TodoResponse(todo.getId(), todo.getTitle());
     }
 }
