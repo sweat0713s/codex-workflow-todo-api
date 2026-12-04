@@ -25,12 +25,22 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         Instant requestedAt = Instant.now();
         long startedAt = System.nanoTime();
+        boolean unhandled = false;
         try {
             chain.doFilter(request, response);
+        } catch (IOException | ServletException | RuntimeException exception) {
+            unhandled = true;
+            Throwable cause = exception.getCause() == null ? exception : exception.getCause();
+            StackTraceElement[] trace = cause.getStackTrace();
+            String origin = trace.length == 0 ? "unknown" : trace[0].getClassName() + ":" + trace[0].getLineNumber();
+            log.error("unhandled request error type={} origin={}", cause.getClass().getName(), origin);
+            throw exception;
         } finally {
             long elapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAt);
+            int status = unhandled && response.getStatus() < 400
+                    ? HttpServletResponse.SC_INTERNAL_SERVER_ERROR : response.getStatus();
             log.info("request at={} method={} path={} status={} durationMs={}",
-                    requestedAt, request.getMethod(), request.getRequestURI(), response.getStatus(), elapsedMillis);
+                    requestedAt, request.getMethod(), request.getRequestURI(), status, elapsedMillis);
         }
     }
 }
