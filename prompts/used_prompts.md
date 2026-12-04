@@ -1202,3 +1202,20 @@ DB에 그대로 유지되는지도 확인해줘.
 ./gradlew test를 실행하고 변경 파일과 결과를 보고해줘.
 새 통합 테스트는 커밋하지 말고 멈춰줘.
 ```
+
+## P053. Task 11 완료 표시 커밋과 main 병합 요청
+
+- 관련 작업: [52. Task 11 완료 조건 확인과 병합 준비](../docs/work-log.md#52-task-11-완료-조건-확인과-병합-준비)
+
+### 프롬프트 원문
+
+```text
+docs/git-workflow.md에 따라 feature/todo-delete 브랜치의
+미커밋된 Task 11 완료 표시를 검토하고 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인해줘.
+
+Task 11 변경 전체를 최종 확인하고
+./gradlew test가 통과하면 feature/todo-delete를 main에 병합해줘.
+병합 후 main에서 ./gradlew test를 다시 실행하고
+커밋·병합 결과를 보고해줘.
+```
