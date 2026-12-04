@@ -1293,3 +1293,31 @@ docs/git-workflow.md에 따라 새 테스트와 함께 커밋해줘.
 문제가 발견되지 않으면 테스트·구현 코드와
 docs/implementation-plan.md는 수정하지 마.
 ```
+
+## P057. Task 13 README와 새 DB 실행 검증 계획 요청
+
+- 관련 작업: [56. Task 13 README와 새 DB 실행 검증 계획](../docs/work-log.md#56-task-13-readme와-새-db-실행-검증-계획)
+
+### 프롬프트 원문
+
+```text
+main의 Git 상태를 확인하고 Task 13용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/technical-design.md,
+docs/implementation-plan.md를 기준으로
+Task 13: README와 새 DB 실행 검증의 단계별 작업 계획을 제안해줘.
+
+1단계: README에 선택한 기술 스택, 실행 환경,
+       JWT_SECRET 생성·설정, 실행·테스트 명령,
+       8개 API의 메서드·경로·인증 여부를 요약
+2단계: 기존 data/todo.db를 건드리지 않고 새 SQLite DB에서
+       수동 SQL 없이 테이블 자동 생성과 API 응답 확인
+3단계: 완료 조건과 기술 설계의 확인 항목 대조 및
+       Task 13 완료 표시
+
+각 단계마다 작업 내용, 필요한 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건과 커밋 단위를 설명해줘.
+README만 보고 실행과 검증을 재현할 수 있는 방법도 포함해줘.
+
+이번에는 계획만 제안하고 문서 수정·실행 검증·커밋은 하지 마.
+```
