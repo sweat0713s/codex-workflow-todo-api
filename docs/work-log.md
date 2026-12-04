@@ -778,6 +778,24 @@
 
 - [P038. Task 8 TODO 목록 조회 계획 요청](../prompts/used_prompts.md#p038-task-8-todo-목록-조회-계획-요청)
 
+## 38. Task 8 계획 기록 커밋과 목록 API 구현
+
+### 요청 및 목적
+
+- 검토한 Task 8 계획·프롬프트 기록을 먼저 커밋하고, 1단계 목록 API만 구현하도록 요청했다.
+- 인증 사용자 ID로 본인 TODO만 ID 오름차순 조회하며, 테스트·구현 계획은 수정하지 않도록 했다.
+
+### 수행 결과 및 산출물
+
+- `docs/work-log.md`와 `prompts/used_prompts.md`의 Task 8 계획 기록만 `b859b91` (`docs: Task 8 목록 조회 계획과 요청 기록`)로 커밋했다. 커밋 전 변경 파일과 스테이징 범위를 확인했다.
+- `TodoRepository`에 인증 사용자 ID 조건과 ID 오름차순 목록 조회를 추가했다. `TodoService`는 읽기 전용 트랜잭션에서 `TodoResponse(id, title)` 배열로 변환하고, `TodoController`는 `GET /todos`에서 인증 사용자 ID를 전달한다.
+- 결과가 없을 때 빈 배열이 반환되며 요청에서 사용자 ID를 받지 않는다. `./gradlew compileJava`가 통과했다.
+- 목록 API 구현과 이번 요청 기록은 미커밋 상태로 두고, 테스트 코드와 구현 계획 완료 표시는 수정하지 않았다.
+
+### 관련 프롬프트
+
+- [P039. Task 8 계획 커밋과 목록 API 구현 요청](../prompts/used_prompts.md#p039-task-8-계획-커밋과-목록-api-구현-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.

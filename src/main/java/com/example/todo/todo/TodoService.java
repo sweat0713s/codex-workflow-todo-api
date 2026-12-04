@@ -5,6 +5,7 @@ import com.example.todo.todo.dto.TodoCreateRequest;
 import com.example.todo.todo.dto.TodoResponse;
 import com.example.todo.user.User;
 import com.example.todo.user.UserRepository;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,5 +25,12 @@ public class TodoService {
         User owner = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
         Todo saved = todos.save(new Todo(request.title(), owner));
         return new TodoResponse(saved.getId(), saved.getTitle());
+    }
+
+    @Transactional(readOnly = true)
+    public List<TodoResponse> list(Long authenticatedUserId) {
+        return todos.findByUser_IdOrderByIdAsc(authenticatedUserId).stream()
+                .map(todo -> new TodoResponse(todo.getId(), todo.getTitle()))
+                .toList();
     }
 }

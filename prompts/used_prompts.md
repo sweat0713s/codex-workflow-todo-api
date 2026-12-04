@@ -864,3 +864,30 @@ Task 8: TODO 목록 조회 구현과 소유권 테스트의
 검증도 포함해줘.
 이번에는 계획만 제안하고 구현·커밋은 하지 마.
 ```
+
+## P039. Task 8 계획 커밋과 목록 API 구현 요청
+
+- 관련 작업: [38. Task 8 계획 기록 커밋과 목록 API 구현](../docs/work-log.md#38-task-8-계획-기록-커밋과-목록-api-구현)
+
+### 프롬프트 원문
+
+```text
+Task 8의 3단계 작업 계획을 검토했고 그대로 진행할게.
+
+현재 feature/todo-list 브랜치의 작업·프롬프트 기록 변경을
+docs/git-workflow.md에 따라 먼저 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인해줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md와 work-log.md의
+Task 8 단계별 작업 계획을 기준으로
+1단계인 목록 API를 구현해줘.
+
+GET /todos는 인증된 사용자 ID로 본인 TODO만 조회하고,
+ID 오름차순의 id·title 객체 배열을 반환해줘.
+TODO가 없으면 []를 반환하고 요청에서 사용자 ID를 받지 마.
+
+테스트 코드와 구현 계획의 완료 표시는 수정하지 마.
+./gradlew compileJava로 검증하고 변경 파일과 결과를 보고해줘.
+1단계 구현은 커밋하지 말고 멈춰줘.
+```

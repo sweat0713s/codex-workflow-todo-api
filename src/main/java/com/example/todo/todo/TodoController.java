@@ -3,8 +3,10 @@ package com.example.todo.todo;
 import com.example.todo.todo.dto.TodoCreateRequest;
 import com.example.todo.todo.dto.TodoResponse;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,5 +27,10 @@ public class TodoController {
     @ResponseStatus(HttpStatus.CREATED)
     public TodoResponse create(@Valid @RequestBody TodoCreateRequest request, Authentication authentication) {
         return todos.create((Long) authentication.getPrincipal(), request);
+    }
+
+    @GetMapping
+    public List<TodoResponse> list(Authentication authentication) {
+        return todos.list((Long) authentication.getPrincipal());
     }
 }
