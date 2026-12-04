@@ -1321,3 +1321,34 @@ README만 보고 실행과 검증을 재현할 수 있는 방법도 포함해줘
 
 이번에는 계획만 제안하고 문서 수정·실행 검증·커밋은 하지 마.
 ```
+
+## P058. Task 13 계획 기록 커밋과 README 초안 작성 요청
+
+- 관련 작업: [57. Task 13 README 1단계 초안 작성](../docs/work-log.md#57-task-13-readme-1단계-초안-작성)
+
+### 프롬프트 원문
+
+```text
+Task 13의 3단계 작업 계획을 검토했고 그대로 진행할게.
+
+현재 docs/readme-db-verification 브랜치에 Task 13 계획과
+계획 요청 프롬프트를 작업·프롬프트 기록으로 남겨줘.
+docs/git-workflow.md에 따라 기록 변경을 검토하고 먼저 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인해줘.
+
+그다음 Task 13의 1단계만 진행해줘.
+docs/requirements.md, docs/technical-design.md,
+docs/implementation-plan.md의 확정 내용을 기준으로
+README.md를 작성해줘.
+
+선택한 기술 스택과 실행 환경, JWT_SECRET 생성·설정,
+./gradlew bootRun과 ./gradlew test 명령,
+기본 주소와 data/todo.db 및 테이블 자동 생성 과정,
+8개 API의 메서드·경로·인증 여부를 포함해줘.
+처음 실행하는 사람이 README만 보고 순서대로 따라 할 수 있게
+작성하고, 수동 SQL 실행이나 실제 비밀 값은 포함하지 마.
+
+README 내용과 변경 파일을 보고해줘.
+새 DB 실행 검증과 Task 13 완료 표시는 진행하지 말고,
+README 변경은 커밋하지 말고 멈춰줘.
+```
