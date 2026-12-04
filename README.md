@@ -66,6 +66,14 @@ export JWT_SECRET="$(openssl rand -base64 32)"
 
 기본 주소는 `http://localhost:8080`입니다. 시작할 때 프로젝트 루트의 `data/` 디렉터리가 없으면 생성하고, SQLite 파일 `data/todo.db`에 연결합니다. 파일이 없으면 새로 만들고 JPA/Hibernate의 `ddl-auto: update` 설정으로 테이블을 자동 생성합니다. SQL을 직접 실행할 필요가 없으며, 재시작 후에도 파일의 데이터는 유지됩니다.
 
+## 로그 확인
+
+`./gradlew bootRun`을 실행한 터미널에서 요청 로그를 확인할 수 있습니다. 요청마다 `request at=... method=... path=... status=... durationMs=...` 형식의 요약이 한 줄 남습니다. `at`은 요청 시각, `status`는 HTTP 상태, `durationMs`는 처리 시간(밀리초)입니다. `path`에는 쿼리 문자열이 포함되지 않습니다.
+
+인증 실패와 일반 API 오류에는 `handled request error status=... code=...` 형식으로 상태와 고정된 오류 분류가 기록됩니다. 처리되지 않은 오류에는 `unhandled request error type=... origin=...` 형식으로 예외 종류와 발생 위치가 기록됩니다. 오류를 확인할 때는 같은 요청의 요약 로그와 오류 로그를 함께 보세요.
+
+이 프로젝트에서 추가한 로그에는 요청·응답 본문, 쿼리 문자열, 헤더, 비밀번호, JWT, JWT 서명 키와 예외 메시지를 기록하지 않습니다.
+
 ## API
 
 인증이 필요한 요청에는 `Authorization: Bearer <token>` 헤더를 보냅니다. 로그인 응답은 `{ "access_token": "..." }` 형식입니다.
