@@ -1377,3 +1377,27 @@ docs/git-workflow.md에 따라 두 기록 파일만 스테이징 범위를
 README 변경은 커밋하지 말고, 새 DB 실행 검증과
 구현 계획 변경도 진행하지 마.
 ```
+
+## P060. Task 13 완료 조건 대조 요청
+
+- 관련 작업: [59. Task 13 완료 조건 대조](../docs/work-log.md#59-task-13-완료-조건-대조)
+
+### 프롬프트 원문
+
+```text
+Task 13의 2단계 새 DB 실행 검증 결과를 검토했어.
+
+docs/requirements.md의 실행 조건과
+docs/technical-design.md의 구현 완료 확인 항목,
+docs/implementation-plan.md의 Task 13 완료 조건을
+현재 구현·테스트와 새 DB 실행 검증 결과에 대조해줘.
+
+./gradlew test를 실행하고, README에 적힌 명령만으로
+수동 SQL 없이 새 DB와 테이블이 생성되며 API가 응답했는지,
+기존 data/todo.db가 변경되지 않았는지 확인해줘.
+
+조건이 모두 충족되면 docs/implementation-plan.md의
+Task 13 완료 표시만 갱신해줘.
+대조 결과, 테스트 결과와 변경 파일을 보고하고
+문서 변경은 커밋하지 말고 멈춰줘.
+```
