@@ -50,4 +50,11 @@ public class TodoService {
         todo.updateTitle(request.title());
         return new TodoResponse(todo.getId(), todo.getTitle());
     }
+
+    @Transactional
+    public void delete(Long authenticatedUserId, Long todoId) {
+        Todo todo = todos.findByIdAndUser_Id(todoId, authenticatedUserId)
+                .orElseThrow(TodoNotFoundException::new);
+        todos.delete(todo);
+    }
 }

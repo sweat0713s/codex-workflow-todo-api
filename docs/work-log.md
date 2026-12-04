@@ -1016,6 +1016,23 @@
 
 - [P050. Task 11 TODO 삭제 계획 요청](../prompts/used_prompts.md#p050-task-11-todo-삭제-계획-요청)
 
+## 50. Task 11 TODO 삭제 API 구현
+
+### 요청 및 목적
+
+- Task 11 계획의 1단계로 TODO ID와 인증 사용자 ID를 함께 조건으로 조회하는 `DELETE /todos/{id}`를 구현하도록 요청했다.
+- 본인 TODO는 본문 없는 204, 없거나 타인 소유인 TODO는 404로 처리하고 구현은 커밋하지 않도록 했다.
+
+### 수행 결과 및 산출물
+
+- `TodoService`에서 TODO ID와 인증 사용자 ID로 조회한 뒤 삭제하도록 했다. 결과가 없으면 기존 `TodoNotFoundException`을 사용한다.
+- `TodoController`에 `DELETE /todos/{id}`를 추가해 인증 정보의 사용자 ID만 서비스에 전달한다. 요청에서 사용자 ID를 받지 않는다.
+- `./gradlew compileJava`가 통과했다. 통합 테스트와 구현 계획의 완료 표시는 변경하지 않았다.
+
+### 관련 프롬프트
+
+- [P051. Task 11 TODO 삭제 API 구현 요청](../prompts/used_prompts.md#p051-task-11-todo-삭제-api-구현-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
