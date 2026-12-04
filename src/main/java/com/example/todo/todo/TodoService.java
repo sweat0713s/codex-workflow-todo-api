@@ -4,6 +4,7 @@ import com.example.todo.common.exception.InvalidCredentialsException;
 import com.example.todo.common.exception.TodoNotFoundException;
 import com.example.todo.todo.dto.TodoCreateRequest;
 import com.example.todo.todo.dto.TodoResponse;
+import com.example.todo.todo.dto.TodoUpdateRequest;
 import com.example.todo.user.User;
 import com.example.todo.user.UserRepository;
 import java.util.List;
@@ -39,6 +40,14 @@ public class TodoService {
     public TodoResponse get(Long authenticatedUserId, Long todoId) {
         Todo todo = todos.findByIdAndUser_Id(todoId, authenticatedUserId)
                 .orElseThrow(TodoNotFoundException::new);
+        return new TodoResponse(todo.getId(), todo.getTitle());
+    }
+
+    @Transactional
+    public TodoResponse update(Long authenticatedUserId, Long todoId, TodoUpdateRequest request) {
+        Todo todo = todos.findByIdAndUser_Id(todoId, authenticatedUserId)
+                .orElseThrow(TodoNotFoundException::new);
+        todo.updateTitle(request.title());
         return new TodoResponse(todo.getId(), todo.getTitle());
     }
 }

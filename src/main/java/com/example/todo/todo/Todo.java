@@ -42,6 +42,10 @@ public class Todo {
         return title;
     }
 
+    public void updateTitle(String title) {
+        this.title = title;
+    }
+
     public User getUser() {
         return user;
     }
