@@ -1124,3 +1124,29 @@ findByIdAndUserId(...)로 바꿔도 되는지 검토해줘.
 변경 시 주의할 점이 있는지만 간단히 설명해줘.
 아직 코드는 수정하지 마.
 ```
+
+## P050. Task 11 TODO 삭제 계획 요청
+
+- 관련 작업: [49. Task 11 TODO 삭제 3단계 계획](../docs/work-log.md#49-task-11-todo-삭제-3단계-계획)
+
+### 프롬프트 원문
+
+```text
+main의 Git 상태를 확인하고 Task 11용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 11: TODO 삭제 구현과 소유권 테스트의
+3단계 작업 계획을 제안해줘.
+
+1단계: 본인 소유 TODO 삭제 API 구현
+2단계: 삭제·소유권·타인 TODO 원본 유지 통합 테스트
+3단계: 완료 조건 확인 및 구현 계획의 Task 11 완료 표시
+
+각 단계별로 구현·검증 내용, 필요한 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건, 커밋 단위를 설명해줘.
+본인 TODO 삭제 후 조회 결과, 존재하지 않는 ID와
+타인 소유 ID의 404, 토큰 없는 요청의 401도 포함해줘.
+
+이번에는 계획만 제안하고 구현·커밋은 하지 마.
+```
