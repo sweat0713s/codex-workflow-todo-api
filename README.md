@@ -11,10 +11,42 @@ Spring Boot로 만든 사용자별 TODO API입니다. 로그인으로 받은 JWT
 
 ## 준비와 실행
 
-Amazon Corretto 17을 설치하고 프로젝트 루트에서 다음을 실행합니다. 처음 실행할 때는 Gradle과 의존성을 다운로드할 네트워크 연결이 필요하며, 프로젝트 디렉터리에 파일을 쓸 수 있어야 합니다. 별도 SQLite 서버는 필요하지 않습니다.
+아래 설치·실행 명령은 **macOS의 터미널(zsh/bash) 기준**입니다. 처음 실행할 때는 설치 도구와 Gradle 의존성을 다운로드할 네트워크 연결이 필요하며, 프로젝트 디렉터리에 파일을 쓸 수 있어야 합니다. 별도 SQLite 서버는 필요하지 않습니다.
+
+먼저 Homebrew가 없다면 [Homebrew 공식 설치 안내](https://brew.sh/)에 나온 명령으로 설치합니다. 이미 `brew --version`이 동작한다면 이 단계는 건너뜁니다. 설치가 끝나면 Apple Silicon과 Intel Mac 중 해당하는 Homebrew 경로를 현재 터미널에 적용합니다.
 
 ```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+else
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+brew --version
+```
+
+다음으로 [Amazon Corretto 17](https://formulae.brew.sh/cask/corretto%4017)을 설치하고 현재 터미널에서 Java 17을 선택합니다. 이미 설치돼 있다면 설치 명령은 건너뛸 수 있습니다. 다른 Java 버전이 기본값이어도 `JAVA_HOME`과 `PATH`를 설정하면 이 터미널에서는 Java 17을 사용합니다.
+
+```bash
+brew install --cask corretto@17
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+export PATH="$JAVA_HOME/bin:$PATH"
 java -version
+./gradlew -version
+```
+
+두 버전 확인 결과에서 Java 17과 Amazon Corretto가 선택됐는지 확인합니다. 다른 Java 17 배포판이 선택된다면 Homebrew가 설치한 Corretto 17을 직접 지정하고 다시 확인합니다.
+
+```bash
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk/Contents/Home
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+./gradlew -version
+```
+
+프로젝트 루트에서 JWT 서명 키를 준비하고 앱을 실행합니다.
+
+```bash
 export JWT_SECRET="$(openssl rand -base64 32)"
 ./gradlew bootRun
 ```

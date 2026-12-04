@@ -1209,6 +1209,27 @@
 
 - [P060. Task 13 완료 조건 대조 요청](../prompts/used_prompts.md#p060-task-13-완료-조건-대조-요청)
 
+## 60. Task 13 README 준비 절차 보완과 완료 확인
+
+### 요청 및 목적
+
+- 앞선 Task 13 완료 조건 대조 기록을 먼저 커밋하고, macOS에서 Corretto 17을 설치·선택하는 README 절차를 보완하도록 요청했다.
+- 보완한 절차와 새 DB 실행·API 응답·전체 테스트 결과를 다시 대조해 조건 충족 시 Task 13 완료 표시를 갱신하도록 했다.
+
+### 수행 결과 및 산출물
+
+- 이전 완료 조건 대조 기록 두 파일을 `e148254` (`docs: Task 13 완료 조건 대조 기록`)로 커밋했다.
+- README에 macOS 기준, Homebrew 설치 안내와 Corretto 17 설치 명령, `JAVA_HOME`·`PATH` 설정, `java -version`·`./gradlew -version` 확인을 추가했다. 설치 명령은 공식 Homebrew 안내와 Corretto 패키지 페이지에 대조했으며, 이미 설치된 환경이므로 재설치는 하지 않았다.
+- 현재 기본 Java는 Corretto 21이지만 README의 Java 17 선택 명령으로 Corretto 17이 선택되고 Gradle Launcher JVM도 17이 되는 것을 확인했다.
+- 새 임시 프로젝트에서 수정한 README 절차로 `./gradlew bootRun`을 실행했다. 다른 프로세스가 8080을 사용 중이어서 임시 앱에만 18080을 지정했다. 수동 생성 SQL 없이 새 `data/todo.db`에 `users`·`todos` 테이블이 생성됐고 회원가입 201, 로그인 200과 `access_token`, 인증된 `/users/me` 200을 확인했다.
+- 임시 프로젝트의 `./gradlew test`가 실제 실행되어 통과했고 현재 브랜치의 `./gradlew test`도 통과했다. 기존 실행용 DB의 해시·크기·수정 시각은 검증 전후 동일했다.
+- 기술 설계의 완료 확인 항목을 기존 기능별 통합 테스트 및 이번 실행 결과와 대조하고, `docs/implementation-plan.md`의 Task 13 세 작업 항목을 완료로 표시했다. 기술 설계 문서의 체크리스트는 변경하지 않았다.
+- 이번 README·구현 계획·기록 변경은 커밋하지 않았다.
+
+### 관련 프롬프트
+
+- [P061. Task 13 README 준비 절차 보완과 완료 확인 요청](../prompts/used_prompts.md#p061-task-13-readme-준비-절차-보완과-완료-확인-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.

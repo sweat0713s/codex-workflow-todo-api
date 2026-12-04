@@ -1401,3 +1401,30 @@ Task 13 완료 표시만 갱신해줘.
 대조 결과, 테스트 결과와 변경 파일을 보고하고
 문서 변경은 커밋하지 말고 멈춰줘.
 ```
+
+## P061. Task 13 README 준비 절차 보완과 완료 확인 요청
+
+- 관련 작업: [60. Task 13 README 준비 절차 보완과 완료 확인](../docs/work-log.md#60-task-13-readme-준비-절차-보완과-완료-확인)
+
+### 프롬프트 원문
+
+```text
+Task 13의 3단계 완료 조건 확인을 이어서 진행해줘.
+
+먼저 미커밋된 완료 조건 대조 기록과 프롬프트를
+docs/git-workflow.md에 따라 검토하고 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인해줘.
+
+앞선 대조에서 확인한 README의 macOS 실행 준비 절차를 보완해줘.
+처음 사용하는 PC에서 Corretto 17을 설치·선택하고
+JWT_SECRET을 설정해 앱을 실행할 수 있도록 순서대로 작성해줘.
+
+보완한 절차를 검증한 뒤 docs/requirements.md의 실행 조건,
+docs/technical-design.md의 확인 항목과
+docs/implementation-plan.md의 Task 13 완료 조건을 다시 대조해줘.
+./gradlew test도 실행해줘.
+
+조건이 모두 충족되면 Task 13 완료 표시를 갱신하고,
+결과와 변경 파일을 보고해줘.
+새 변경은 커밋하지 말고 멈춰줘.
+```
