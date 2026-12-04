@@ -1010,3 +1010,29 @@ message JSON과 404를 반환하는지 확인해줘.
 ./gradlew test를 실행하고 변경 파일과 결과를 보고해줘.
 새 통합 테스트는 커밋하지 말고 멈춰줘.
 ```
+
+## P045. Task 10 TODO 수정 계획 요청
+
+- 관련 작업: [44. Task 10 TODO 수정 3단계 계획](../docs/work-log.md#44-task-10-todo-수정-3단계-계획)
+
+### 프롬프트 원문
+
+```text
+main의 Git 상태를 확인하고 Task 10용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 10: TODO 수정 구현과 소유권 테스트의
+3단계 작업 계획을 제안해줘.
+
+1단계: 본인 소유 TODO 수정 API와 입력 오류 처리
+2단계: 수정·소유권·원본 유지 통합 테스트
+3단계: 완료 조건 확인 및 구현 계획의 Task 10 완료 표시
+
+각 단계별로 구현·검증 내용, 필요한 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건, 커밋 단위를 설명해줘.
+제목 누락·빈 값, 존재하지 않는 ID, 타인 소유 ID,
+토큰 없는 요청의 검증도 포함해줘.
+
+계획만 제안하고 구현·커밋은 하지 마.
+```
