@@ -1,0 +1,127 @@
+# JWT TODO API
+
+Spring Boot로 만든 사용자별 TODO API입니다. 로그인으로 받은 JWT를 사용해 본인의 TODO만 조회·변경할 수 있습니다.
+
+## 기술 스택
+
+- Amazon Corretto 17, Spring Boot 3.5.16, Gradle Wrapper 8.14.3
+- Spring Web, Spring Security, Spring Data JPA, JUnit 5
+- SQLite JDBC 3.54.1.0, Hibernate Community Dialects (Spring Boot 관리 버전)
+- JJWT 0.13.0 (HS256 접근 토큰)
+
+## 준비와 실행
+
+Amazon Corretto 17을 설치하고 프로젝트 루트에서 다음을 실행합니다. 처음 실행할 때는 Gradle과 의존성을 다운로드할 네트워크 연결이 필요하며, 프로젝트 디렉터리에 파일을 쓸 수 있어야 합니다. 별도 SQLite 서버는 필요하지 않습니다.
+
+```bash
+java -version
+export JWT_SECRET="$(openssl rand -base64 32)"
+./gradlew bootRun
+```
+
+`JWT_SECRET`은 Base64로 인코딩한 **32바이트 이상의 난수 키**입니다. 위 명령은 32바이트 키를 생성해 현재 셸에 설정합니다. 키가 없거나 Base64 형식·최소 길이가 잘못되면 애플리케이션 시작이 실패합니다. 실제 키를 소스 파일이나 Git 기록에 넣지 마세요.
+
+기본 주소는 `http://localhost:8080`입니다. 시작할 때 프로젝트 루트의 `data/` 디렉터리가 없으면 생성하고, SQLite 파일 `data/todo.db`에 연결합니다. 파일이 없으면 새로 만들고 JPA/Hibernate의 `ddl-auto: update` 설정으로 테이블을 자동 생성합니다. SQL을 직접 실행할 필요가 없으며, 재시작 후에도 파일의 데이터는 유지됩니다.
+
+## API
+
+인증이 필요한 요청에는 `Authorization: Bearer <token>` 헤더를 보냅니다. 로그인 응답은 `{ "access_token": "..." }` 형식입니다.
+
+| 메서드 | 경로 | 동작 | 인증 |
+| --- | --- | --- | --- |
+| POST | `/users/signup` | 회원가입 | 불필요 |
+| POST | `/users/login` | 로그인·접근 토큰 발급 | 불필요 |
+| GET | `/users/me` | 내 정보 조회 | 필요 |
+| POST | `/todos` | 내 TODO 생성 | 필요 |
+| GET | `/todos` | 내 TODO 목록 조회 | 필요 |
+| GET | `/todos/{id}` | 내 TODO 단건 조회 | 필요 |
+| PUT | `/todos/{id}` | 내 TODO 수정 | 필요 |
+| DELETE | `/todos/{id}` | 내 TODO 삭제 | 필요 |
+
+## API 호출 예시
+
+앱을 실행한 상태에서 다른 터미널로 다음 명령을 순서대로 하나씩 실행합니다. `alice`가 이미 가입되어 있다면 다른 사용자명을 사용하세요.
+
+### 1. 회원가입
+
+```bash
+curl -i -X POST http://localhost:8080/users/signup \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"alice","password":"example-password"}'
+```
+
+성공하면 HTTP 201과 사용자 `id`, `username`이 반환됩니다.
+
+### 2. 로그인
+
+```bash
+curl -i -X POST http://localhost:8080/users/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"alice","password":"example-password"}'
+```
+
+응답의 `access_token` 값을 복사해 아래 명령의 따옴표 안에 넣습니다. `TOKEN`은 설명 문구가 아닌 **실제 발급된 토큰**으로 설정해야 합니다.
+
+```bash
+TOKEN='실제_로그인_응답의_access_token_값'
+```
+
+### 3. 내 정보 조회
+
+```bash
+curl -i http://localhost:8080/users/me \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### 4. TODO 생성
+
+```bash
+curl -i -X POST http://localhost:8080/todos \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"첫 번째 할 일"}'
+```
+
+응답의 `id`가 예를 들어 `7`이라면 다음처럼 **실제 숫자**를 설정합니다. `TODO_ID=생성된_ID`를 그대로 입력하지 마세요.
+
+```bash
+TODO_ID=7
+```
+
+### 5. TODO 목록 조회
+
+```bash
+curl -i http://localhost:8080/todos \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### 6. TODO 단건 조회
+
+```bash
+curl -i "http://localhost:8080/todos/$TODO_ID" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### 7. TODO 수정
+
+```bash
+curl -i -X PUT "http://localhost:8080/todos/$TODO_ID" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"수정한 할 일"}'
+```
+
+### 8. TODO 삭제
+
+```bash
+curl -i -X DELETE "http://localhost:8080/todos/$TODO_ID" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+## 테스트
+
+프로젝트 루트에서 실행합니다. 통합 테스트는 실행용 `data/todo.db`와 분리된 임시 SQLite DB와 테스트 전용 JWT 키를 사용합니다.
+
+```bash
+./gradlew test
+```
