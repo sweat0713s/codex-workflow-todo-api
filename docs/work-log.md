@@ -1094,6 +1094,27 @@
 
 - [P054. Task 12 필수 시나리오 확인 계획 요청](../prompts/used_prompts.md#p054-task-12-필수-시나리오-확인-계획-요청)
 
+## 54. Task 12 필수 테스트 시나리오 대조
+
+### 요청 및 목적
+
+- 확정 요구사항의 필수 테스트 시나리오 네 가지를 기존 테스트 메서드에 대조하고, 누락된 검증만 다음 단계에서 보완하도록 요청했다.
+
+### 대조 결과
+
+| 필수 시나리오 | 기존 검증 | 결과 |
+| --- | --- | --- |
+| 가입→로그인→토큰으로 `/users/me` | `UserMeIntegrationTest.signsUpLogsInAndReadsOwnProfileWithoutPassword` | 한 테스트에서 전체 흐름 검증 |
+| TODO 생성→목록→수정→삭제 | `TodoCreateIntegrationTest`, `TodoListIntegrationTest`, `TodoUpdateIntegrationTest`, `TodoDeleteIntegrationTest`의 개별 기능 테스트 | 각 기능은 검증됐지만 한 테스트에서 이어지는 흐름은 없음 |
+| 토큰 없는 요청은 401 | `BearerAuthenticationIntegrationTest.rejectsMissingToken`과 보호 API별 테스트 | 검증됨 |
+| 없는 TODO ID는 404 | `TodoDetailIntegrationTest.hidesOtherUsersTodoLikeMissingTodo`, 수정·삭제 테스트 | 검증됨 |
+
+누락된 연속 흐름 한 건만 통합 테스트로 보완한다. 이번 대조 단계에서는 테스트·구현 코드와 구현 계획을 수정하지 않았다.
+
+### 관련 프롬프트
+
+- [P055. Task 12 대조 결과 기록과 TODO 전체 흐름 테스트 요청](../prompts/used_prompts.md#p055-task-12-대조-결과-기록과-todo-전체-흐름-테스트-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
