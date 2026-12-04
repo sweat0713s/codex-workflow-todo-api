@@ -1428,3 +1428,21 @@ docs/implementation-plan.md의 Task 13 완료 조건을 다시 대조해줘.
 결과와 변경 파일을 보고해줘.
 새 변경은 커밋하지 말고 멈춰줘.
 ```
+
+## P062. Task 13 커밋과 main 병합 요청
+
+- 관련 작업: [61. Task 13 변경 커밋과 main 병합](../docs/work-log.md#61-task-13-변경-커밋과-main-병합)
+
+### 프롬프트 원문
+
+```text
+Task 13의 README 보완과 완료 표시, 작업·프롬프트 기록을 검토했어.
+docs/git-workflow.md에 따라 변경점을 커밋해줘.
+
+Task 13의 새 DB 생성·API 응답·전체 테스트 결과를 최종 확인하고,
+./gradlew test가 통과하면 docs/readme-db-verification을
+main에 병합해줘.
+
+병합 후 main에서 ./gradlew test를 다시 실행하고,
+커밋·병합 결과와 최종 Git 상태를 보고해줘.
+```

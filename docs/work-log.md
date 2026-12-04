@@ -1230,6 +1230,22 @@
 
 - [P061. Task 13 README 준비 절차 보완과 완료 확인 요청](../prompts/used_prompts.md#p061-task-13-readme-준비-절차-보완과-완료-확인-요청)
 
+## 61. Task 13 변경 커밋과 main 병합
+
+### 요청 및 목적
+
+- 검토한 README 보완·Task 13 완료 표시·기록을 커밋하고, 새 DB 실행 및 테스트 결과를 확인한 뒤 `main`에 병합하도록 요청했다.
+
+### 수행 결과 및 산출물
+
+- 문서 변경 4개를 `ec37ba9` (`docs: Task 13 실행 안내와 완료 표시`)로 커밋하고 `docs/readme-db-verification`을 `main`에 fast-forward 병합했다.
+- 별도 새 DB의 `users`·`todos` 테이블 생성과 회원가입·로그인·인증 API 응답을 확인했다. 실행용 `data/todo.db`의 해시는 변경되지 않았다.
+- 병합 전후 `./gradlew test`가 통과했고 최종 Git 상태는 변경 사항 없는 `main`이었다.
+
+### 관련 프롬프트
+
+- [P062. Task 13 커밋과 main 병합 요청](../prompts/used_prompts.md#p062-task-13-커밋과-main-병합-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
