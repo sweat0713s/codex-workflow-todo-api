@@ -1446,3 +1446,24 @@ main에 병합해줘.
 병합 후 main에서 ./gradlew test를 다시 실행하고,
 커밋·병합 결과와 최종 Git 상태를 보고해줘.
 ```
+
+## P063. 과제 최종 검토 요청
+
+- 관련 작업: [62. 과제 최종 검토](../docs/work-log.md#62-과제-최종-검토)
+
+### 프롬프트 원문
+
+```text
+main에서 docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+과제의 최종 검토를 진행해줘.
+
+8개 API, 인증·TODO 소유권, 필수 테스트 4가지,
+SQLite 테이블 자동 생성, README 실행 절차가
+확정된 요구사항과 일치하는지 확인해줘.
+./gradlew clean test를 실행하고 Git 상태도 확인해줘.
+
+먼저 발견한 문제와 근거를 보고해줘.
+문제가 없으면 완료 여부만 보고하고,
+코드·문서 수정이나 커밋은 하지 마.
+```
