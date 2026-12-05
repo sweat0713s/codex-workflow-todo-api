@@ -2336,3 +2336,41 @@ Task 16의 완료 표시만 갱신해줘.
 이번 작업과 프롬프트를 기록해줘.
 구현 계획 문서와 새 기록은 커밋하지 말고 멈춰줘.
 ```
+
+## P096. Task 16 병합과 Task 17 계획 요청
+
+- 관련 작업: [95. Task 16 병합과 Task 17 단계별 계획](../docs/work-log.md#95-task-16-병합과-task-17-단계별-계획)
+
+### 프롬프트 원문
+
+```text
+Task 16의 완료 표시와 작업·프롬프트 기록을 검토했어.
+docs/git-workflow.md에 따라 세 문서의 변경 파일과
+스테이징 범위를 확인하고 함께 커밋해줘.
+
+Task 16 변경 전체를 최종 확인하고
+./gradlew test가 통과하면 feature/user-profile-update를
+main에 병합해줘.
+병합 후 main에서 ./gradlew test를 다시 실행해줘.
+
+그다음 main의 Git 상태를 확인하고
+Task 17용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 17: 비밀번호 변경 구현과 테스트의
+3단계 작업 계획을 제안해줘.
+
+1단계: PUT /users/me/password API 구현
+2단계: 비밀번호 변경·입력·인증·기존 토큰 통합 테스트
+3단계: 완료 조건 확인 및 Task 17 완료 표시
+
+각 단계의 작업 내용과 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건과 커밋 단위를 설명해줘.
+현재 비밀번호와 새 비밀번호 확인값을 검증하고,
+변경 후 기존 토큰이 원래 만료 시각까지 유효한지
+확인하는 흐름을 포함해줘.
+
+이번에는 계획만 제안하고 Task 17 구현·테스트는 시작하지 마.
+제안과 이번 프롬프트를 작업·프롬프트 기록에 남겨줘.
+```
