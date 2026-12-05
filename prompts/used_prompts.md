@@ -2030,3 +2030,55 @@ ID 오름차순의 id·title 배열을 반환해줘.
 ./gradlew compileJava로 검증하고 변경 파일과 결과를 보고해줘.
 1단계 구현은 커밋하지 말고 멈춰줘.
 ```
+
+## P086. Task 14 검색 통합 테스트 요청
+
+- 관련 작업: [85. Task 14 검색·소유권 통합 테스트](../docs/work-log.md#85-task-14-검색소유권-통합-테스트)
+
+### 프롬프트 원문
+
+```text
+Task 14의 1단계 제목 검색 API 구현을 검토했어.
+docs/git-workflow.md에 따라 구현 코드와 미커밋된
+작업·프롬프트 기록을 함께 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인하고,
+./gradlew compileJava가 통과하는지 검증해줘.
+
+그다음 Task 14의 2단계 통합 테스트만 작성해줘.
+두 사용자의 TODO를 임시 SQLite DB에 준비하고,
+GET /todos/search?keyword=를 MockMvc로 호출해
+JPA·Hibernate를 거친 실제 검색 결과를 확인해줘.
+
+본인 TODO만 ID 오름차순의 id·title 배열로 반환되는지,
+앞뒤 공백 제거, 한글 부분 일치, 영문 대소문자 구분,
+%와 _의 일반 문자 처리, 결과가 없을 때 []를 검증해줘.
+검색어 누락·빈 값·공백만 있는 값은 400과 message JSON,
+토큰 없는 요청은 401과 message JSON인지 확인해줘.
+
+./gradlew test를 실행하고 변경 파일과 결과를 보고해줘.
+새 통합 테스트는 커밋하지 말고 멈춰줘.
+```
+
+## P087. Task 14 완료 조건 대조 요청
+
+- 관련 작업: [86. Task 14 완료 조건 대조](../docs/work-log.md#86-task-14-완료-조건-대조)
+
+### 프롬프트 원문
+
+```text
+Task 14의 검색·소유권 통합 테스트를 검토했어.
+docs/git-workflow.md에 따라 새 테스트 파일을 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인하고,
+./gradlew test가 통과하는지 검증해줘.
+
+그다음 Task 14의 3단계를 진행해줘.
+docs/requirements.md의 테스트 시나리오 5,
+docs/requirement-decisions.md의 D08~D09,
+docs/technical-design.md의 T22와
+docs/implementation-plan.md의 Task 14 완료 조건을
+구현 및 통합 테스트 결과와 대조해줘.
+
+모든 조건이 충족되면 Task 14의 완료 표시만 갱신해줘.
+대조 결과와 변경 파일을 보고하고,
+구현 계획 문서는 커밋하지 말고 멈춰줘.
+```
