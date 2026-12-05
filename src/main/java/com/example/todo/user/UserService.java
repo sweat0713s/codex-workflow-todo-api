@@ -7,6 +7,7 @@ import com.example.todo.user.dto.LoginRequest;
 import com.example.todo.user.dto.LoginResponse;
 import com.example.todo.user.dto.SignupRequest;
 import com.example.todo.user.dto.UserResponse;
+import com.example.todo.user.dto.UpdateProfileRequest;
 import com.example.todo.user.dto.VerifyPasswordRequest;
 import java.sql.SQLException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -38,6 +39,31 @@ public class UserService {
         User user = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new IllegalArgumentException("현재 비밀번호가 일치하지 않습니다.");
+        }
+    }
+
+    @Transactional
+    public UserResponse updateProfile(Long authenticatedUserId, UpdateProfileRequest request) {
+        User user = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
+        if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+            throw new IllegalArgumentException("현재 비밀번호가 일치하지 않습니다.");
+        }
+        if (user.getUsername().equals(request.username())) {
+            return new UserResponse(user.getId(), user.getUsername());
+        }
+        if (users.existsByUsername(request.username())) {
+            throw new DuplicateUsernameException();
+        }
+
+        user.changeUsername(request.username());
+        try {
+            User saved = users.saveAndFlush(user);
+            return new UserResponse(saved.getId(), saved.getUsername());
+        } catch (DataIntegrityViolationException exception) {
+            if (isUsernameUniqueViolation(exception)) {
+                throw new DuplicateUsernameException();
+            }
+            throw exception;
         }
     }
 

@@ -40,4 +40,8 @@ public class User {
     public String getPasswordHash() {
         return passwordHash;
     }
+
+    public void changeUsername(String username) {
+        this.username = username;
+    }
 }
