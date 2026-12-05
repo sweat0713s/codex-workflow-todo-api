@@ -37,6 +37,17 @@ public class TodoService {
     }
 
     @Transactional(readOnly = true)
+    public List<TodoResponse> search(Long authenticatedUserId, String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            throw new IllegalArgumentException("검색어를 입력해 주세요.");
+        }
+        String normalizedKeyword = keyword.strip();
+        return todos.searchByOwnerAndTitle(authenticatedUserId, normalizedKeyword).stream()
+                .map(todo -> new TodoResponse(todo.getId(), todo.getTitle()))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public TodoResponse get(Long authenticatedUserId, Long todoId) {
         Todo todo = todos.findByIdAndUser_Id(todoId, authenticatedUserId)
                 .orElseThrow(TodoNotFoundException::new);

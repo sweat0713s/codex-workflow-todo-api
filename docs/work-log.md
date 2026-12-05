@@ -1641,6 +1641,24 @@
 
 - [P084. Task 14 브랜치 생성과 단계별 계획 요청](../prompts/used_prompts.md#p084-task-14-브랜치-생성과-단계별-계획-요청)
 
+## 84. Task 14 1단계 제목 검색 API 구현
+
+### 요청 및 목적
+
+- 검토한 Task 14 계획에 따라 제목 검색 API 구현만 진행하고 통합 테스트와 완료 표시는 다음 단계로 남기도록 요청했다.
+
+### 수행 결과 및 산출물
+
+- 이전 Task 14 계획과 프롬프트 기록을 `0022806`으로 먼저 커밋했다.
+- `TodoController`에 `GET /todos/search?keyword=`를 추가해 인증된 사용자 ID와 검색어만 Service에 전달한다.
+- `TodoService`에서 검색어 누락·빈 값·공백만 있는 값을 공통 `message` JSON 400 처리 경로로 보내고 유효한 검색어의 앞뒤 공백을 제거한다.
+- `TodoRepository`에서 `user_id`와 SQLite `instr(title, :keyword) > 0`을 함께 조건으로 사용하고 ID 오름차순으로 조회한다. 응답은 기존 `TodoResponse`의 `id`·`title` 배열을 재사용한다.
+- `./gradlew compileJava`가 통과했다. 실제 JDBC·Hibernate·SQLite 검색 동작은 2단계 통합 테스트에서 검증할 예정이며, 구현과 이번 기록은 커밋하지 않았다.
+
+### 관련 프롬프트
+
+- [P085. Task 14 1단계 제목 검색 API 구현 요청](../prompts/used_prompts.md#p085-task-14-1단계-제목-검색-api-구현-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
