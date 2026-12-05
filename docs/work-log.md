@@ -2111,6 +2111,25 @@
 
 - [P108. Task 19 완료 조건 대조 요청](../prompts/used_prompts.md#p108-task-19-완료-조건-대조-요청)
 
+## 108. 완료 문서와 현재 구현 대조
+
+### 요청 및 목적
+
+- 요구사항, 결정, 기술 설계, 구현 계획을 현재 코드·테스트·README와 대조하고 수정 누락을 확인했다.
+- 이번에는 기준 문서와 코드를 수정하거나 커밋하지 않았다.
+
+### 점검 결과
+
+- `requirements.md`의 API 13개와 테스트 시나리오 8개는 컨트롤러·통합 테스트 및 README 목록과 일치한다. 다만 5절에 현재 Gradle 프로젝트에서 제공하지 않는 `./mvnw test` 안내가 남아 있다.
+- `requirement-decisions.md`의 D01~D15는 모두 확정 상태이며 추가 API의 규칙과 일치한다. 서두의 “기술 설계와 구현 세부 사항은 이후 단계에서 정한다”는 문장은 완료된 현재 상태와 맞지 않는다.
+- `technical-design.md` 1절 구성도·책임 표의 `TokenService`와 `TokenAuthenticationFilter`는 실제 `JwtTokenIssuer`·`JwtTokenVerifier`와 `BearerAuthenticationFilter` 이름과 다르다. JWT 유지 규칙을 결정 문서에 후속 반영해야 한다는 6절 문장은 이미 반영된 D11과 맞지 않는다. 9절에도 README와 추가 API를 향후 보완한다는 문장이 남아 있다.
+- `implementation-plan.md`의 Task 1~19 완료 표시와 범위는 현재 결과와 일치한다. Task 12의 기존 필수 시나리오 4가지는 당시 작업 범위를 뜻하므로 수정 누락으로 보지 않는다.
+- 권장 후속 수정은 Maven 실행 안내 정리, 결정 문서 서두와 기술 설계의 구성 요소 이름·완료 상태 문구 갱신이다.
+
+### 관련 프롬프트
+
+- [P109. 완료 문서와 현재 구현 대조 요청](../prompts/used_prompts.md#p109-완료-문서와-현재-구현-대조-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
