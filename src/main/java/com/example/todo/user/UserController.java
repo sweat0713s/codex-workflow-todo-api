@@ -1,6 +1,7 @@
 package com.example.todo.user;
 
 import com.example.todo.user.dto.SignupRequest;
+import com.example.todo.user.dto.ChangePasswordRequest;
 import com.example.todo.user.dto.LoginRequest;
 import com.example.todo.user.dto.LoginResponse;
 import com.example.todo.user.dto.UserResponse;
@@ -53,5 +54,11 @@ public class UserController {
     @PutMapping("/me")
     public UserResponse updateProfile(Authentication authentication, @RequestBody JsonNode request) {
         return users.updateProfile((Long) authentication.getPrincipal(), UpdateProfileRequest.from(request));
+    }
+
+    @PutMapping("/me/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(Authentication authentication, @Valid @RequestBody ChangePasswordRequest request) {
+        users.changePassword((Long) authentication.getPrincipal(), request);
     }
 }

@@ -4,6 +4,7 @@ import com.example.todo.auth.JwtTokenIssuer;
 import com.example.todo.common.exception.DuplicateUsernameException;
 import com.example.todo.common.exception.InvalidCredentialsException;
 import com.example.todo.user.dto.LoginRequest;
+import com.example.todo.user.dto.ChangePasswordRequest;
 import com.example.todo.user.dto.LoginResponse;
 import com.example.todo.user.dto.SignupRequest;
 import com.example.todo.user.dto.UserResponse;
@@ -65,6 +66,18 @@ public class UserService {
             }
             throw exception;
         }
+    }
+
+    @Transactional
+    public void changePassword(Long authenticatedUserId, ChangePasswordRequest request) {
+        User user = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
+        if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+            throw new IllegalArgumentException("현재 비밀번호가 일치하지 않습니다.");
+        }
+        if (!request.newPassword().equals(request.confirmNewPassword())) {
+            throw new IllegalArgumentException("새 비밀번호 확인값이 일치하지 않습니다.");
+        }
+        user.changePasswordHash(passwordEncoder.encode(request.newPassword()));
     }
 
     @Transactional(readOnly = true)
