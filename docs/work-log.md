@@ -1767,6 +1767,31 @@
 
 - [P091. Task 15 완료 조건 대조 요청](../prompts/used_prompts.md#p091-task-15-완료-조건-대조-요청)
 
+## 91. Task 15 병합과 Task 16 단계별 계획
+
+### 요청 및 목적
+
+- 검토한 Task 15 완료 표시와 기록을 커밋·main 병합한 뒤 Task 16 작업 브랜치에서 비밀번호 외 회원정보 수정의 3단계 계획을 제안하도록 요청했다.
+
+### 선행 작업 결과
+
+- Task 15 완료 표시와 이전 작업·프롬프트 기록 세 파일을 `12a2db0`으로 커밋했다. 커밋 전 변경 파일과 스테이징 범위를 확인했다.
+- `feature/password-verification`을 main에 fast-forward 병합했다. 병합 전후 `./gradlew test`가 통과했고, 깨끗한 main에서 `feature/user-profile-update`를 생성했다.
+
+### Task 16의 3단계 계획
+
+| 단계 | 작업과 이유 | 예상 변경 파일 | 개발자 확인 내용 | 완료 조건과 커밋 단위 |
+| --- | --- | --- | --- | --- |
+| 1. 회원정보 수정 API | 보호된 `PUT /users/me`에서 인증된 사용자 ID와 필수 `currentPassword`를 받아 매 요청마다 해시를 다시 검증한다. 요청 JSON의 필드 존재 여부로 변경 대상 `username`의 생략과 명시적 `null`을 구분하고, 변경 필드가 없거나 `null`이면 400으로 거부한다. 사용자명은 앞뒤 공백을 제거해 검증하고 자신의 현재 이름은 허용한다. 타인 이름은 사전 확인과 DB `UNIQUE` 위반 구분으로 409 처리하며, 사용자 조회·검증·수정은 한 트랜잭션에 둔다. 사전 비밀번호 확인 API가 수정 권한을 부여하지 않는 D10·T23·T24 규칙을 지키기 위함이다. | `UserController.java`, `UserService.java`, `User.java`, `user/dto/`의 수정 요청 DTO; 기존 중복 예외 처리 재사용, Repository는 필요한 경우만 변경 | `currentPassword`와 인증 ID를 구분하고 요청에서 사용자 ID를 받지 않는지, 비밀번호·해시는 바뀌지 않는지, ID와 기존 JWT가 유지되는지, 다른 DB 오류를 409로 오인하지 않는지 확인 | `./gradlew compileJava` 성공. 구현 코드만 별도 커밋 후보 |
+| 2. 입력·중복·인증·기존 토큰 통합 테스트 | 임시 SQLite DB와 MockMvc로 가입·로그인 → 비밀번호 확인 API → `PUT /users/me` → 기존 토큰으로 `GET /users/me`를 호출해 시나리오 6을 완성한다. 비밀번호 확인 API를 먼저 호출했어도 수정 요청의 `currentPassword`가 틀리거나 빠지면 거부되는지 검증한다. | `src/test/java/com/example/todo/user/UserProfileUpdateIntegrationTest.java` | 성공 200의 `id`·`username`, 기존 토큰 유효성, 자신의 현재 이름 허용, 타인 이름 중복 409, 변경 필드 생략·명시적 `null`·공백 이름·현재 비밀번호 오류 400, 토큰 누락·오류 401, 거부된 수정 뒤 원본 유지 확인 | `./gradlew test` 성공. 테스트 코드만 별도 커밋 후보 |
+| 3. 완료 조건 확인 | 요구사항 시나리오 6·D10~D11·T23~T24와 Task 16 완료 조건을 구현·테스트에 대조하고 충족되면 Task 16 체크 항목과 문서 상태만 갱신한다. 완료 표시를 검증 근거와 맞추기 위함이다. | `docs/implementation-plan.md` | 200·400·401·409, 부분 수정 규칙, 수정 전후 데이터, 기존 토큰과 전체 테스트 결과를 확인 | 모든 조건 충족과 `./gradlew test` 성공 후 문서만 별도 커밋 후보 |
+
+이번에는 계획만 제안했으며 Task 16 구현·테스트와 완료 표시는 수정하지 않았다. 이 계획과 프롬프트 기록은 검토를 위해 미커밋 상태로 남겼다.
+
+### 관련 프롬프트
+
+- [P092. Task 15 병합과 Task 16 계획 요청](../prompts/used_prompts.md#p092-task-15-병합과-task-16-계획-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
