@@ -2489,3 +2489,41 @@ Task 17의 완료 표시만 갱신해줘.
 이번 작업과 프롬프트를 기록해줘.
 구현 계획 문서와 새 기록은 커밋하지 말고 멈춰줘.
 ```
+
+## P101. Task 17 병합과 Task 18 계획 요청
+
+- 관련 작업: [100. Task 17 병합과 Task 18 단계별 계획](../docs/work-log.md#100-task-17-병합과-task-18-단계별-계획)
+
+### 프롬프트 원문
+
+```text
+Task 17의 완료 표시와 작업·프롬프트 기록을 검토했어.
+docs/git-workflow.md에 따라 세 문서의 변경 파일과
+스테이징 범위를 확인하고 함께 커밋해줘.
+
+Task 17 변경 전체를 최종 확인하고
+./gradlew test가 통과하면 feature/user-password-change를
+main에 병합해줘.
+병합 후 main에서 ./gradlew test를 다시 실행해줘.
+
+그다음 main의 Git 상태를 확인하고
+Task 18용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 18: 회원 탈퇴 구현과 테스트의
+3단계 작업 계획을 제안해줘.
+
+1단계: DELETE /users/me API 구현
+2단계: 계정·TODO 삭제, 롤백·인증 통합 테스트
+3단계: 완료 조건 확인 및 Task 18 완료 표시
+
+각 단계의 작업 내용과 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건과 커밋 단위를 설명해줘.
+본인 TODO를 먼저 삭제하고 계정을 삭제하는 트랜잭션,
+다른 사용자 데이터 유지, 탈퇴 직후 기존 토큰의 401을
+검증하는 흐름을 포함해줘.
+
+이번에는 계획만 제안하고 Task 18 구현·테스트는 시작하지 마.
+제안과 이번 프롬프트를 작업·프롬프트 기록에 남겨줘.
+```
