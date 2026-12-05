@@ -3,6 +3,7 @@ package com.example.todo.user;
 import com.example.todo.auth.JwtTokenIssuer;
 import com.example.todo.common.exception.DuplicateUsernameException;
 import com.example.todo.common.exception.InvalidCredentialsException;
+import com.example.todo.todo.TodoRepository;
 import com.example.todo.user.dto.LoginRequest;
 import com.example.todo.user.dto.ChangePasswordRequest;
 import com.example.todo.user.dto.LoginResponse;
@@ -20,11 +21,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService {
 
     private final UserRepository users;
+    private final TodoRepository todos;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenIssuer tokenIssuer;
 
-    public UserService(UserRepository users, PasswordEncoder passwordEncoder, JwtTokenIssuer tokenIssuer) {
+    public UserService(UserRepository users, TodoRepository todos, PasswordEncoder passwordEncoder,
+            JwtTokenIssuer tokenIssuer) {
         this.users = users;
+        this.todos = todos;
         this.passwordEncoder = passwordEncoder;
         this.tokenIssuer = tokenIssuer;
     }
@@ -78,6 +82,14 @@ public class UserService {
             throw new IllegalArgumentException("새 비밀번호 확인값이 일치하지 않습니다.");
         }
         user.changePasswordHash(passwordEncoder.encode(request.newPassword()));
+    }
+
+    @Transactional
+    public void deleteMe(Long authenticatedUserId) {
+        User user = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
+        todos.deleteByOwner(user.getId());
+        users.delete(user);
+        users.flush();
     }
 
     @Transactional(readOnly = true)
