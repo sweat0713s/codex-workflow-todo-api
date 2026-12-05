@@ -1616,6 +1616,31 @@
 
 - [P083. D11과 Task 14~19 구현 계획 반영 요청](../prompts/used_prompts.md#p083-d11과-task-1419-구현-계획-반영-요청)
 
+## 83. Task 14 제목 검색 단계별 작업 계획
+
+### 요청 및 목적
+
+- 확정 문서 변경과 기록을 커밋·main 병합한 뒤 Task 14 작업 브랜치에서 제목 검색 구현·테스트의 3단계 계획을 제안하도록 요청했다.
+
+### 선행 작업 결과
+
+- D11·Task 14~19 계획과 작업·프롬프트 기록 다섯 파일을 `161c8f5`로 커밋했다. `docs/additional-decisions`를 main에 fast-forward 병합해 main은 `161c8f5`가 됐다.
+- 병합 전후 `./gradlew test`가 통과했고 main에서 `feature/todo-search` 브랜치를 생성했다. 원격 푸시는 하지 않았다.
+
+### Task 14의 3단계 계획
+
+| 단계 | 작업과 이유 | 예상 변경 파일 | 개발자 확인 내용 | 완료 조건과 커밋 단위 |
+| --- | --- | --- | --- | --- |
+| 1. 제목 검색 API | `GET /todos/search`에서 인증된 사용자 ID와 검증·trim한 `keyword`를 서비스에 전달한다. Repository 조회에서 SQLite `instr(title, :keyword) > 0`, 사용자 ID 조건, ID 오름차순을 함께 적용한다. 누락·빈 값·공백만 있는 검색어는 `message`가 있는 400으로 처리한다. DB가 검색 범위와 순서를 결정하도록 하기 위함이다. | `TodoController.java`, `TodoService.java`, `TodoRepository.java`, 필요 시 공통 입력 오류 처리 | 요청에 사용자 ID가 없고 조회 조건에 인증 ID가 들어가는지, 200의 `id`·`title` 배열과 `[]`, 검색어 오류 형식이 설계와 맞는지 확인 | `./gradlew compileJava` 성공. 구현 코드만 별도 커밋 후보 |
+| 2. 검색·소유권 통합 테스트 | 실제 SQLite 임시 DB를 사용하는 Spring Boot·MockMvc 테스트에서 두 사용자 TODO를 만들고 실제 HTTP → Service → JPA/Hibernate → SQLite 경로로 결과를 확인한다. 필수 시나리오 5와 T22의 JDBC·Hibernate 연동을 검증하기 위함이다. | `src/test/java/com/example/todo/todo/TodoSearchIntegrationTest.java` | 본인 TODO만 반환, ID 오름차순, `id`·`title`만 포함, 앞뒤 공백 trim, 영문 대소문자 구분, `%`·`_` 리터럴, 한글 부분 일치, 빈 배열, 검색어 누락·빈 값·공백 400과 토큰 누락 401 확인 | `./gradlew test` 성공. 테스트 코드를 구현과 별도 커밋 후보 |
+| 3. 완료 조건 확인 | 확정 요구사항·D08~D09·T22와 테스트 결과를 대조하고 Task 14의 미완료 체크 항목만 갱신한다. 완료 근거를 문서 상태에 반영하기 위함이다. | `docs/implementation-plan.md` | 구현·테스트 결과가 시나리오 5를 충족하고 기존 API 회귀가 없는지 확인 | 모든 완료 조건 충족과 `./gradlew test` 성공 후 문서만 별도 커밋 후보 |
+
+이번에는 계획만 제안했으며 구현·테스트·구현 계획 문서는 수정하지 않았다. 이 계획과 프롬프트 기록은 검토를 위해 미커밋 상태로 남겼다.
+
+### 관련 프롬프트
+
+- [P084. Task 14 브랜치 생성과 단계별 계획 요청](../prompts/used_prompts.md#p084-task-14-브랜치-생성과-단계별-계획-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.

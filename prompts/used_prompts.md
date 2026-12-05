@@ -1975,3 +1975,34 @@ docs/implementation-plan.md에 이어 붙일 새 Task를 설계해줘.
 
 아직 코드·테스트·README는 수정하지 말고 커밋하지 마.
 ```
+
+## P084. Task 14 브랜치 생성과 단계별 계획 요청
+
+- 관련 작업: [83. Task 14 제목 검색 단계별 작업 계획](../docs/work-log.md#83-task-14-제목-검색-단계별-작업-계획)
+
+### 프롬프트 원문
+
+```text
+docs/requirement-decisions.md, docs/technical-design.md,
+docs/implementation-plan.md의 변경과 작업·프롬프트 기록을 검토했어.
+docs/git-workflow.md에 따라 변경 파일과 스테이징 범위를 확인하고
+함께 커밋한 후 main 브랜치에 병합해줘.
+
+그다음 main의 Git 상태를 확인하고
+Task 14용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 14: TODO 제목 검색 구현과 테스트의
+3단계 작업 계획을 제안해줘.
+
+1단계: 본인 TODO 제목 검색 API 구현
+2단계: 검색 규칙·소유권 통합 테스트
+3단계: 완료 조건 확인 및 Task 14 완료 표시
+
+각 단계의 작업 내용과 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건, 커밋 단위를 설명해줘.
+SQLite instr를 JDBC·Hibernate 경로에서 검증하는 방법도 포함해줘.
+
+이번에는 계획만 제안하고 구현·테스트는 시작하지 마.
+```
