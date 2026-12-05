@@ -2082,3 +2082,37 @@ docs/implementation-plan.md의 Task 14 완료 조건을
 대조 결과와 변경 파일을 보고하고,
 구현 계획 문서는 커밋하지 말고 멈춰줘.
 ```
+
+## P088. Task 14 병합과 Task 15 계획 요청
+
+- 관련 작업: [87. Task 14 병합과 Task 15 단계별 계획](../docs/work-log.md#87-task-14-병합과-task-15-단계별-계획)
+
+### 프롬프트 원문
+
+```text
+이전 누락된 프롬프트와 이력을 기록해줘.
+
+docs/git-workflow.md에 따라 feature/todo-search 브랜치의
+미커밋된 Task 14 완료 표시를 검토하고 커밋해줘.
+커밋 전 변경 파일과 스테이징 범위를 확인해줘.
+
+Task 14의 검색 기능·소유권 테스트 결과를 최종 확인하고,
+./gradlew test가 통과하면 feature/todo-search를 main에 병합해줘.
+병합 후 main에서 ./gradlew test를 다시 실행해줘.
+
+그다음 main의 Git 상태를 확인하고
+Task 15용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/requirement-decisions.md,
+docs/technical-design.md, docs/implementation-plan.md를 기준으로
+Task 15: 현재 비밀번호 확인 구현과 테스트의
+3단계 작업 계획을 제안해줘.
+
+1단계: POST /users/me/verify-password API 구현
+2단계: 성공·오류·인증 통합 테스트
+3단계: 완료 조건 확인 및 Task 15 완료 표시
+
+각 단계의 작업 내용과 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건과 커밋 단위를 설명해줘.
+이번에는 계획만 제안하고 Task 15 구현·테스트는 시작하지 마.
+```
