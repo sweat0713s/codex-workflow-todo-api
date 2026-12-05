@@ -2056,6 +2056,42 @@
 
 - [P106. Task 19 README API 안내 요청](../prompts/used_prompts.md#p106-task-19-readme-api-안내-요청)
 
+## 106. Task 19 필수 시나리오와 새 DB 실행 검증
+
+### 요청 및 목적
+
+- 검토한 README와 이전 기록을 커밋한 뒤, 시나리오 1~8의 테스트 대응 관계와 README의 새 DB 실행 절차를 검증하도록 요청했다.
+
+### 선행 작업 결과
+
+- README와 이전 작업·프롬프트 기록 세 파일의 스테이징 범위를 확인하고 `f2bb93c`로 커밋했다.
+
+### 테스트 시나리오 대조
+
+| 시나리오 | 기존 테스트 근거 | 결과 |
+| --- | --- | --- |
+| 1. 가입 → 로그인 → 내 정보 | `UserMeIntegrationTest.signsUpLogsInAndReadsOwnProfileWithoutPassword` | 충족 |
+| 2. TODO 생성 → 목록 → 수정 → 삭제 | `TodoLifecycleIntegrationTest.createsListsUpdatesAndDeletesTodo` | 충족 |
+| 3. 토큰 없이 보호 API 요청 → 401 | `BearerAuthenticationIntegrationTest.rejectsMissingToken`, 각 API의 토큰 누락 테스트 | 충족 |
+| 4. 없는 TODO ID → 404 | `TodoDetailIntegrationTest.hidesOtherUsersTodoLikeMissingTodo`, `TodoUpdateIntegrationTest.rejectsMissingAndOtherUsersTodoWithoutChangingOriginal`, `TodoDeleteIntegrationTest.rejectsMissingAndOtherUsersTodoWithoutDeletingOriginal` | 충족 |
+| 5. 본인 TODO 제목 검색 | `TodoSearchIntegrationTest.searchesOnlyOwnTodosInIdOrderAfterTrimmingKeyword` 외 검색 규칙 테스트 | 충족 |
+| 6. 비밀번호 확인 → 회원정보 수정 → 결과 조회 | `UserProfileUpdateIntegrationTest.updatesUsernameAfterVerificationAndKeepsIdPasswordAndToken` | 충족 |
+| 7. 현재·새 비밀번호 확인 후 변경 | `UserPasswordChangeIntegrationTest.changesPasswordAndKeepsOriginalTokenValidUntilItsExpiration`, `rejectsInvalidPasswordChangeWithoutChangingHash` | 충족 |
+| 8. 탈퇴 후 기존 토큰 → 401 | `UserDeletionIntegrationTest.deletesOnlyAuthenticatedUserAndRejectsOldToken` | 충족 |
+
+### 실행 검증 결과
+
+- 누락된 시나리오가 없어 테스트 코드는 수정하지 않았다. 원본 프로젝트에서 `./gradlew clean test`가 통과했다.
+- `data/todo.db`가 없는 별도 임시 프로젝트 복사본(`/tmp/todo-task19-6u2mgO`)을 준비했다. 기본 Java 21 대신 README 절차대로 Corretto 17을 선택하고 `JWT_SECRET`을 새로 생성해 `./gradlew bootRun`을 실행했다.
+- 수동 SQL 생성 없이 임시 복사본의 `data/todo.db`와 `users`·`todos` 테이블이 생성됐다. 읽기 전용 SQLite 조회로 테이블을 확인했다.
+- README의 회원가입부터 회원 탈퇴까지 13개 API 호출을 순서대로 실행했다. 기대한 200·201·204 응답과 탈퇴 후 기존 토큰의 401을 확인했다.
+- 원본 `data/todo.db`의 SHA-256은 검증 전후 `0d4f5043ead37b3bef3e297f4ea0e264175ac84964e8e2f88cd2b1bd130c4a69`로 같고, 크기와 수정 시각도 변하지 않았다.
+- 새 검증 결과와 프롬프트만 미커밋 상태로 기록했다. Task 19 완료 표시는 갱신하지 않았다.
+
+### 관련 프롬프트
+
+- [P107. Task 19 시나리오와 새 DB 검증 요청](../prompts/used_prompts.md#p107-task-19-시나리오와-새-db-검증-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
