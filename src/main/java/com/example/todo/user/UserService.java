@@ -7,6 +7,7 @@ import com.example.todo.user.dto.LoginRequest;
 import com.example.todo.user.dto.LoginResponse;
 import com.example.todo.user.dto.SignupRequest;
 import com.example.todo.user.dto.UserResponse;
+import com.example.todo.user.dto.VerifyPasswordRequest;
 import java.sql.SQLException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,6 +31,14 @@ public class UserService {
     public UserResponse me(Long authenticatedUserId) {
         User user = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
         return new UserResponse(user.getId(), user.getUsername());
+    }
+
+    @Transactional(readOnly = true)
+    public void verifyPassword(Long authenticatedUserId, VerifyPasswordRequest request) {
+        User user = users.findById(authenticatedUserId).orElseThrow(InvalidCredentialsException::new);
+        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new IllegalArgumentException("현재 비밀번호가 일치하지 않습니다.");
+        }
     }
 
     @Transactional(readOnly = true)

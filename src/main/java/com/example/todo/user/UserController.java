@@ -4,6 +4,7 @@ import com.example.todo.user.dto.SignupRequest;
 import com.example.todo.user.dto.LoginRequest;
 import com.example.todo.user.dto.LoginResponse;
 import com.example.todo.user.dto.UserResponse;
+import com.example.todo.user.dto.VerifyPasswordRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
@@ -38,5 +39,11 @@ public class UserController {
     @GetMapping("/me")
     public UserResponse me(Authentication authentication) {
         return users.me((Long) authentication.getPrincipal());
+    }
+
+    @PostMapping("/me/verify-password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void verifyPassword(Authentication authentication, @Valid @RequestBody VerifyPasswordRequest request) {
+        users.verifyPassword((Long) authentication.getPrincipal(), request);
     }
 }
