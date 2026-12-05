@@ -1732,3 +1732,37 @@ docs/requirement-decisions.md의 D08~D13 초안을 검토하고,
 
 이번에는 수정된 결정 문서의 초안만 보여줘.
 ```
+
+## P076. 추가 API 분리와 문서 수정 초안 요청
+
+- 관련 작업: [75. 추가 API 분리와 결정 문서 수정 초안](../docs/work-log.md#75-추가-api-분리와-결정-문서-수정-초안)
+
+### 프롬프트 원문
+
+```text
+앞서 제안한 D08~D13 수정 초안을 다음 의견에 맞춰 다시 작성해줘.
+
+회원정보 변경 화면에 들어가기 전,
+POST /users/me/verify-password로 현재 비밀번호를 확인해줘.
+이 API는 화면 진입을 위한 사전 확인이며,
+실제 PUT /users/me 요청에서도 currentPassword를 받아
+서버에서 다시 검증해줘.
+
+PUT /users/me는 비밀번호를 제외한 회원정보의 부분 수정 API로 해줘.
+변경 대상 필드를 생략하면 기존 값을 유지하고,
+명시적으로 null을 보내면 400으로 처리해줘.
+currentPassword는 변경 대상이 아닌 필수 확인 필드로 구분해줘.
+
+비밀번호 변경은 별도 PUT /users/me/password로 분리하고,
+currentPassword, newPassword, confirmNewPassword를 받아 검증해줘.
+새 비밀번호에는 회원가입과 동일한 정책을 적용하고,
+별도 문자 조합이나 길이 제한은 추가하지 마.
+현재 비밀번호가 틀리면 400과 message 응답으로 처리해줘.
+
+제목 검색과 회원 탈퇴는 앞서 논의한 규칙을 유지해줘.
+
+이 기준으로 docs/requirements.md의 API 목록과 테스트 시나리오,
+docs/requirement-decisions.md의 D08~D13 및 필요한 새 결정 항목을
+어떻게 수정할지 초안으로 보여줘.
+기존 D01~D07은 유지해줘.
+```
