@@ -83,8 +83,13 @@ export JWT_SECRET="$(openssl rand -base64 32)"
 | POST | `/users/signup` | 회원가입 | 불필요 |
 | POST | `/users/login` | 로그인·접근 토큰 발급 | 불필요 |
 | GET | `/users/me` | 내 정보 조회 | 필요 |
+| POST | `/users/me/verify-password` | 현재 비밀번호 확인 | 필요 |
+| PUT | `/users/me` | 비밀번호 외 회원정보 수정 | 필요 |
+| PUT | `/users/me/password` | 비밀번호 변경 | 필요 |
+| DELETE | `/users/me` | 회원 탈퇴 | 필요 |
 | POST | `/todos` | 내 TODO 생성 | 필요 |
 | GET | `/todos` | 내 TODO 목록 조회 | 필요 |
+| GET | `/todos/search?keyword=` | 내 TODO 제목 검색 | 필요 |
 | GET | `/todos/{id}` | 내 TODO 단건 조회 | 필요 |
 | PUT | `/todos/{id}` | 내 TODO 수정 | 필요 |
 | DELETE | `/todos/{id}` | 내 TODO 삭제 | 필요 |
@@ -146,14 +151,24 @@ curl -i http://localhost:8080/todos \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-### 6. TODO 단건 조회
+### 6. TODO 제목 검색
+
+```bash
+curl -i -G http://localhost:8080/todos/search \
+  -H "Authorization: Bearer $TOKEN" \
+  --data-urlencode 'keyword=첫 번째'
+```
+
+본인 TODO 중 제목에 검색어가 포함된 항목을 ID 오름차순으로 반환합니다. 검색어의 앞뒤 공백은 제거하고, 영문 대소문자를 구분하며 `%`와 `_`는 일반 문자로 검색합니다. 결과가 없으면 `[]`이고, 검색어 누락·빈 값·공백만 있는 값은 HTTP 400과 `message` 응답입니다.
+
+### 7. TODO 단건 조회
 
 ```bash
 curl -i "http://localhost:8080/todos/$TODO_ID" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-### 7. TODO 수정
+### 8. TODO 수정
 
 ```bash
 curl -i -X PUT "http://localhost:8080/todos/$TODO_ID" \
@@ -162,12 +177,60 @@ curl -i -X PUT "http://localhost:8080/todos/$TODO_ID" \
   -d '{"title":"수정한 할 일"}'
 ```
 
-### 8. TODO 삭제
+### 9. TODO 삭제
 
 ```bash
 curl -i -X DELETE "http://localhost:8080/todos/$TODO_ID" \
   -H "Authorization: Bearer $TOKEN"
 ```
+
+### 10. 현재 비밀번호 확인
+
+회원정보 변경 화면에 들어가기 전 현재 비밀번호를 확인하는 요청입니다. 성공하면 본문 없는 HTTP 204를 반환합니다. 이 확인 결과가 이후 수정 요청의 권한이 되지는 않습니다.
+
+```bash
+curl -i -X POST http://localhost:8080/users/me/verify-password \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"password":"example-password"}'
+```
+
+비밀번호가 틀리거나 입력이 잘못되면 HTTP 400과 `message` 응답입니다.
+
+### 11. 비밀번호 외 회원정보 수정
+
+현재 수정 가능한 항목은 `username`입니다. 사전 확인 API를 호출했더라도 이 요청에 `currentPassword`를 보내 다시 검증해야 합니다.
+
+```bash
+curl -i -X PUT http://localhost:8080/users/me \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"currentPassword":"example-password","username":"alice-updated"}'
+```
+
+성공하면 HTTP 200과 `id`, 변경된 `username`이 반환됩니다. 현재 비밀번호·입력 오류는 HTTP 400, 다른 사용자와 중복된 이름은 409이며 오류 응답에는 `message`가 있습니다. 변경 대상 필드를 생략하면 기존 값을 유지하고, 명시적 `null` 또는 변경 대상이 없는 요청은 400입니다. 기존 토큰은 원래 만료 시각까지 유효합니다.
+
+### 12. 비밀번호 변경
+
+```bash
+curl -i -X PUT http://localhost:8080/users/me/password \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"currentPassword":"example-password","newPassword":"new-example-password","confirmNewPassword":"new-example-password"}'
+```
+
+성공하면 본문 없는 HTTP 204를 반환합니다. 현재 비밀번호가 틀리거나 새 비밀번호와 확인값이 다르거나 필수 입력이 잘못되면 HTTP 400과 `message` 응답입니다. 새 비밀번호는 앞뒤 공백을 제거하지 않고 해시로 저장하며, 변경 전 토큰도 원래 만료 시각까지 유효합니다.
+
+### 13. 회원 탈퇴
+
+탈퇴는 계정과 본인 TODO를 삭제하며 복구할 수 없으므로 다른 인증 요청을 확인한 뒤 마지막에 실행합니다.
+
+```bash
+curl -i -X DELETE http://localhost:8080/users/me \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+성공하면 본문 없는 HTTP 204를 반환합니다. 탈퇴 직후 기존 토큰으로 인증 필수 API를 요청하면 토큰의 남은 유효 시간과 관계없이 HTTP 401과 `message` 응답입니다. 위 인증 필수 API에서 토큰이 없거나 잘못된 경우에도 401과 `message` 응답을 반환합니다.
 
 ## 테스트
 
