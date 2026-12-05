@@ -37,8 +37,9 @@ com.example.todo
 │   └── dto
 ├── auth
 │   ├── SecurityConfig
-│   ├── TokenService
-│   └── TokenAuthenticationFilter
+│   ├── JwtTokenIssuer
+│   ├── JwtTokenVerifier
+│   └── BearerAuthenticationFilter
 └── common
     └── exception
         ├── ErrorResponse
@@ -54,8 +55,9 @@ com.example.todo
 | Repository | JPA 기반 데이터 조회·저장 |
 | Entity | 테이블과 관계 매핑 |
 | DTO | 외부에 공개할 요청·응답 형식 정의 |
-| TokenService | 토큰 발급·검증 |
-| TokenAuthenticationFilter | Bearer 토큰을 인증 정보로 변환 |
+| JwtTokenIssuer | JWT 발급 |
+| JwtTokenVerifier | JWT 검증 |
+| BearerAuthenticationFilter | Bearer 토큰을 인증 정보로 변환 |
 | SecurityConfig | 공개·인증 필수 경로와 인증 오류 처리 설정 |
 | GlobalExceptionHandler | 입력·업무 예외를 공통 오류 응답으로 변환 |
 
@@ -209,7 +211,7 @@ NOT NULL 제약만으로 빈 문자열을 막을 수 없으므로
 ## 5. API 상세
 
 경로, 인증 여부, 성공 상태와 응답 필드는 확정 사항이다.
-기존 API의 내부 처리 순서는 채택한 설계를 따르고, 새 API의 구현 방법은 별도 제안으로 표시한다.
+각 API의 내부 처리와 추가 API의 구현 방법은 아래에 정리한 채택 설계를 따른다.
 
 ### 5.1 POST /users/signup
 
@@ -642,7 +644,7 @@ Gradle에서는 `jjwt-api`를 `implementation`, `jjwt-impl`과 `jjwt-jackson`을
 
 검증 실패 또는 사용자가 없으면 401을 반환한다.
 
-탈퇴 성공 직후에는 사용자 존재 확인이 실패하므로 기존 토큰도 401로 거부한다 (D13). 회원정보·비밀번호 변경 후에는 사용자 ID가 유지되므로 기존 토큰을 원래 만료 시각까지 사용할 수 있다. 비밀번호 변경 후 토큰 유지 규칙은 이번 요청에서 확정했으며 `requirement-decisions.md`에도 후속 반영이 필요하다.
+탈퇴 성공 직후에는 사용자 존재 확인이 실패하므로 기존 토큰도 401로 거부한다 (D13). 회원정보·비밀번호 변경 후에는 사용자 ID가 유지되므로 기존 토큰을 원래 만료 시각까지 사용할 수 있다 (D11).
 
 서버 세션과 쿠키를 인증에 사용하지 않는다.
 이 전제에서 세션 생성과 CSRF 검사를 비활성화한다.
@@ -785,7 +787,7 @@ Spring Boot와 MockMvc를 이용한 통합 테스트를 사용한다.
 
 ## 9. README 실행 안내
 
-아래 실행 구성은 채택했으며 구현 후 실제 검증 결과를 반영한다.
+아래 실행 구성을 채택했으며 README의 절차와 새 DB 실행 검증에서 확인했다.
 
 ### 실행 환경
 
@@ -841,7 +843,7 @@ http://localhost:8080
 README에는 환경변수 준비부터 실행·테스트까지
 필요한 모든 명령을 순서대로 제공한다.
 
-추가 API 구현 후 README의 API 목록을 13개로 갱신하고, 제목 검색·현재 비밀번호 확인·회원정보 수정·비밀번호 변경·탈퇴의 호출 예시를 순서대로 보완한다. 실제 비밀번호와 토큰은 예시·로그에 남기지 않는다. 새 DB 실행 절차와 기존 8개 API 호출 방법도 다시 확인한다.
+README에는 13개 API 목록과 제목 검색·현재 비밀번호 확인·회원정보 수정·비밀번호 변경·탈퇴의 순차 호출 예시를 반영했다. 실제 비밀번호와 토큰은 예시·로그에 남기지 않는다. 새 DB 실행 절차와 기존 8개 API 호출 방법도 검증했다.
 
 ## 10. 구현 완료 확인 항목
 

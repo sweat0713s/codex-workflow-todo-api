@@ -2,7 +2,7 @@
 
 기준 문서: [requirements.md](requirements.md)
 
-기준 문서를 전체 과제 범위로 삼고, 명시되지 않은 필수 동작 규칙만 정리한다. 사용자가 D01~D15의 동작 규칙을 확정했다. 기술 설계와 구현 세부 사항은 이후 단계에서 정한다.
+기준 문서를 전체 과제 범위로 삼고, 명시되지 않은 필수 동작 규칙만 정리한다. 사용자가 D01~D15의 동작 규칙을 확정했다. 기술 설계와 구현 내용은 [technical-design.md](technical-design.md)와 [implementation-plan.md](implementation-plan.md)에 정리했다.
 
 ## 확정한 사항
 
