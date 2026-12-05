@@ -2625,3 +2625,39 @@ docs/implementation-plan.md의 Task 18 완료 조건을
 이번 작업과 프롬프트를 기록해줘.
 구현 계획 문서와 새 기록은 커밋하지 말고 멈춰줘.
 ```
+
+## P105. Task 18 병합과 Task 19 계획 요청
+
+- 관련 작업: [104. Task 18 병합과 Task 19 단계별 계획](../docs/work-log.md#104-task-18-병합과-task-19-단계별-계획)
+
+### 프롬프트 원문
+
+```text
+Task 18의 완료 표시와 작업·프롬프트 기록을 검토했어.
+docs/git-workflow.md에 따라 세 문서의 변경 파일과
+스테이징 범위를 확인하고 함께 커밋해줘.
+
+Task 18 변경 전체를 최종 확인하고
+./gradlew test가 통과하면 feature/user-deletion을 main에 병합해줘.
+병합 후 main에서 ./gradlew test를 다시 실행해줘.
+
+그다음 main의 Git 상태를 확인하고
+Task 19용 작업 브랜치를 만들어줘.
+
+docs/requirements.md, docs/technical-design.md,
+docs/implementation-plan.md를 기준으로
+Task 19: README와 전체 테스트 확인의
+3단계 작업 계획을 제안해줘.
+
+1단계: 새 5개 API의 목록과 호출 예시를 README에 반영
+2단계: 테스트 시나리오 1~8과 README의 새 DB 실행 절차 검증
+3단계: 완료 조건 확인 및 Task 19 완료 표시
+
+각 단계의 작업 내용과 이유, 예상 변경 파일,
+개발자가 확인할 내용, 완료 조건과 커밋 단위를 설명해줘.
+기존 8개 API 안내를 유지하고, README 명령만으로
+수동 SQL 없이 새 DB와 테이블이 생성되는 검증을 포함해줘.
+
+이번에는 계획만 제안하고 Task 19 작업은 시작하지 마.
+제안과 이번 프롬프트를 작업·프롬프트 기록에 남겨줘.
+```
