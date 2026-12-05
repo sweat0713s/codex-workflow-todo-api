@@ -1564,6 +1564,38 @@
 
 - [P081. 기술 설계 완료 항목과 T22 채택 요청](../prompts/used_prompts.md#p081-기술-설계-완료-항목과-t22-채택-요청)
 
+## 81. 추가 5개 API 구현 작업 계획 제안
+
+### 요청 및 목적
+
+- 확정 요구사항·결정·기술 설계를 기준으로 기존 Task 1~13 뒤에 이어질 구현 작업을 제안하도록 요청했다.
+- 제목 검색, 비밀번호 확인, 비밀번호 외 회원정보 수정, 비밀번호 변경, 회원 탈퇴를 각각 기능과 테스트가 함께 있는 단위로 나누도록 했다.
+
+### 제안한 작업 계획
+
+| Task | 목적과 선행 Task | 관련 문서 | 예상 변경 파일 | 구현·테스트와 완료 조건 | 검증 명령 |
+| --- | --- | --- | --- | --- | --- |
+| 14. TODO 제목 검색 | 본인 TODO 제목 검색. 선행: Task 8 | 요구사항 API·시나리오 5, D08~D09, 설계 5.9·T22 | `todo/TodoRepository.java`, `TodoService.java`, `TodoController.java`, 검색 통합 테스트 | T22의 `instr`와 사용자 ID 조건·ID 오름차순 적용. 키워드 누락·공백, 대소문자, `%`·`_`, 한글, 빈 결과·타인 TODO 배제를 JDBC·Hibernate 경로로 검증. 시나리오 5 충족 | `./gradlew test` |
+| 15. 현재 비밀번호 확인 | 화면 진입용 확인 API. 선행: Task 6 | 요구사항 API·시나리오 6, D14, 설계 5.10 | `user/UserService.java`, `UserController.java`, 요청 DTO, 비밀번호 확인 통합 테스트 | `POST /users/me/verify-password`의 204·400·401과 결과가 이후 요청을 승인하지 않는 동작을 검증. 시나리오 6의 첫 단계 | `./gradlew test` |
+| 16. 비밀번호 외 회원정보 수정 | 필수 현재 비밀번호와 부분 수정. 선행: Task 15 | 요구사항 API·시나리오 6, D10~D11, 설계 5.11·T23~T24 | `user/User.java`, `UserService.java`, `UserController.java`, `UserRepository.java`, 요청 DTO, 수정 통합 테스트 | T23·T24대로 생략·명시적 `null`, 변경 필드 없음, 본인 username 유지, 중복 409, 현재 비밀번호 오류 400, 재검증·기존 토큰 유효성·조회 결과를 검증. 시나리오 6 완성 | `./gradlew test` |
+| 17. 비밀번호 변경 | 별도 API에서 현재·새·확인 비밀번호 검증. 선행: Task 16 | 요구사항 API·시나리오 7, D15, 설계 5.12 | `user/User.java`, `UserService.java`, `UserController.java`, 요청 DTO, 비밀번호 변경 통합 테스트 | `PUT /users/me/password`의 204·400·401, 가입과 동일한 새 비밀번호 규칙, 새 비밀번호 로그인, 기존 토큰 유효성·오류 시 해시 유지를 검증. 시나리오 7 충족 | `./gradlew test` |
+| 18. 회원 탈퇴 | 본인 TODO와 계정 원자적 삭제. 선행: Task 17 | 요구사항 API·시나리오 8, D12~D13, 설계 5.13·T25 | `todo/TodoRepository.java`, `user/UserService.java`, `UserController.java`, 탈퇴 통합 테스트 | T25대로 TODO 선삭제·계정 삭제·실패 시 롤백, 타인 데이터 유지, 204와 탈퇴 직후 기존 토큰 401을 검증. 시나리오 8 충족 | `./gradlew test` |
+| 19. README와 전체 확인 | 13개 API의 실행 안내 및 시나리오 1~8 최종 확인. 선행: Task 14~18 | 요구사항 3~5절, 설계 8~10절 | `README.md`, 필요 시 누락된 통합 테스트 | API 목록·호출 예시를 갱신하고 전체 테스트와 새 DB 실행 절차를 재확인. 8개 시나리오와 README 실행 조건이 모두 충족되어야 완료 | `./gradlew clean test`, `./gradlew bootRun` |
+
+각 Task를 `docs/implementation-plan.md`에 반영할 때는 기존 형식의 목적, 관련 요구사항·설계 문서, 선행 Task, 예상 변경 파일, 구현 체크리스트, 테스트, 완료 조건, 검증 명령을 사용한다. 구현 코드는 아직 작성하지 않았다.
+
+### 확인할 문서 정합성
+
+- 기술 설계는 비밀번호 변경 후 기존 JWT 유지까지 명시하지만 `requirement-decisions.md`의 D11 제목과 본문은 회원정보 수정만 언급한다. Task 17에 착수하기 전에 문서 표현을 맞춰야 한다.
+
+### 수행 결과
+
+- 이전 기술 설계와 기록 변경을 `8de88ae`로 커밋했다. 이번 계획은 제안과 기록으로만 남기고 구현 계획·코드·테스트·README는 수정하지 않았다.
+
+### 관련 프롬프트
+
+- [P082. 추가 5개 API 구현 계획 제안 요청](../prompts/used_prompts.md#p082-추가-5개-api-구현-계획-제안-요청)
+
 ## 이후 작업 기록 형식
 
 새 단계는 아래 항목으로 추가하며, 해당 사항이 없는 항목은 생략한다.
